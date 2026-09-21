@@ -1,0 +1,29 @@
+{
+  "id": "temporal--gpt-5.6-terra--aigx",
+  "task": "temporal",
+  "requested_model": "gpt-5.6-terra",
+  "reasoning_effort": "high",
+  "arm": "aigx",
+  "prompt_sha256": "77cfb9a1467f21d9ebf33c27af91ec22c50e48c41e05474fd683c48f1b5e5771",
+  "prompt_utf8_bytes": 2722,
+  "context_utf8_bytes": 1931,
+  "context_sha256": "adc1d700ea8fad2df95fd3303be11cbc3974367488881ace19acb093b9b64902",
+  "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+  "grade": {
+    "passed": 322,
+    "total": 322,
+    "all_passed": true,
+    "failures": []
+  },
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 13806,
+    "cached_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 482,
+    "reasoning_output_tokens": 188
+  },
+  "tool_items": [],
+  "solution_sha256": "c584457c01d27f3be1cc0a310c28e169af1ef0d53eae59bae9207606ac8f2186",
+  "elapsed_seconds": 25.39
+}

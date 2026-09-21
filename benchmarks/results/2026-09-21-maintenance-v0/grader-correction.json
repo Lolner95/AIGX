@@ -1,0 +1,6 @@
+{
+  "corrected_utc": "2026-09-21T21:43:43Z",
+  "old_grader_sha256": "94b68b8f251011f5661872e38a1b34ffece1a8a3d20a72727703de390817dc8f",
+  "corrected_grader_sha256": "9743937dfdb1bae02e488b11469dd1dbb67016aa8943d3502cec4913ad3c49ef",
+  "reason": "Calibration on the current implementation exposed a fixture bug: informational missing-boundary behavior applies to an existing file. Create the unindexed file before checking exit 0. The original CLI returns 2 for a nonexistent file. Correction was decided before any maintenance model result was observed. Original runner scores will be retained; all solutions will be regraded uniformly with the corrected fixture."
+}

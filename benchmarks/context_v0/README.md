@@ -47,3 +47,39 @@ or months of maintenance. A passing small pilot can saturate; it is not evidence
 coding ceiling or model superiority. Use repeated generations and real repository tasks before
 changing model-routing policy. Failures must be investigated with the frozen oracle, not repaired
 in place and counted as original passes.
+
+## Real-source repair and scaling
+
+`maintenance.py` attempts an agentic repair of the actual Python validator and MCP bridge from
+commit `cdfb693af9ac1586bab27a54d5eb7c01e6138747`. On the initial host, child-session tool policies
+denied reading/editing despite the requested workspace-write profile. All six source pairs stayed
+unchanged. These attempts are **infrastructure-invalid**, excluded from model comparisons, and
+retained for audit. A fixture correction was identified while calibrating the reference implementation:
+the informational missing-boundary check must use an existing unindexed file. The correction
+record predates maintenance model results; original and corrected grades are kept separately.
+
+`repair.py` is a safer supplied-source fallback using the same requirements and corrected grader:
+
+```sh
+python benchmarks/context_v0/repair.py --output benchmarks/results/repair-run --workers 3
+node benchmarks/context_v0/scale.mjs benchmarks/results/scaling.json
+```
+
+Each repair generation returns both complete replacement Python files without tools. The 22 checks
+cover existing API compatibility, nearest/root/intermediate/sibling scope, invalid path aliases,
+physical escapes, MCP framing, notifications, ping, discovery, resolution, and invalid arguments.
+Compilation failures are model-output failures; missing tool permissions are infrastructure failures.
+This evaluates repair synthesis, not autonomous debugging. Outputs have not been corrected to
+raise scores. The grader calibration is included in the repository's Python test suite.
+
+The scaling probe compares whole-repository parse/resolve with scoped packet construction and
+cached packet construction. It generates 1, 100, and 1,000 shards, with 50 entries each and a root
+entry. Only one source file per shard is materialized: this is a metadata scaling probe, not a
+validated 50,000-source-file production repository. Full parsing returns a simpler object than
+context construction; timing ratios are not an apples-to-apples model-speed claim.
+
+The initial coding pilot rejected one Luna scheduler output at its reflective-attribute guard before
+saving the candidate. Its correctness is unknown. The runner now saves outputs before checking
+them and permits ordinary `__getitem__`, `__contains__`, and `__len__` protocol methods. The original
+run remains unchanged; a separately labeled paired Luna scheduler follow-up uses the amended guard.
+It must not be substituted into the original first-attempt score.

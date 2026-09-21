@@ -1,0 +1,29 @@
+{
+  "id": "mvcc--gpt-5.6-terra--prose",
+  "task": "mvcc",
+  "requested_model": "gpt-5.6-terra",
+  "reasoning_effort": "high",
+  "arm": "prose",
+  "prompt_sha256": "eb873675440b07bfb2f2b0743bdaf60da602f3e6a7d70d523c23ed2201b31985",
+  "prompt_utf8_bytes": 1921,
+  "context_utf8_bytes": 1027,
+  "context_sha256": "5fa49dfe93abe7ce27ea577744439dfa36926c9b8cbb3831eb73396e9838b19f",
+  "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+  "grade": {
+    "passed": 181,
+    "total": 181,
+    "all_passed": true,
+    "failures": []
+  },
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 13455,
+    "cached_input_tokens": 9984,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1903,
+    "reasoning_output_tokens": 1029
+  },
+  "tool_items": [],
+  "solution_sha256": "d0f39329080b83318a6bedd93d35e5c6367d835c4a3499d2d7d86e20a09655cd",
+  "elapsed_seconds": 44.02
+}

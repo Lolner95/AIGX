@@ -1,0 +1,98 @@
+{
+  "implementation_commit": "96770158e6a2415b4efa32948bae1080f3e57173",
+  "grade": {
+    "passed": 22,
+    "total": 22,
+    "all_passed": true,
+    "checks": [
+      {
+        "name": "valid_genome",
+        "passed": true
+      },
+      {
+        "name": "nearest_resolution",
+        "passed": true
+      },
+      {
+        "name": "canonical_dot_alias",
+        "passed": true
+      },
+      {
+        "name": "missing_boundary_informational",
+        "passed": true
+      },
+      {
+        "name": "sibling_rule_rejected",
+        "passed": true
+      },
+      {
+        "name": "root_inheritance",
+        "passed": true
+      },
+      {
+        "name": "intermediate_scope_rejected",
+        "passed": true
+      },
+      {
+        "name": "deep_root_inheritance",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'../a/src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'a/../../src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'/a/src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'C:/a/src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'\\\\\\\\server\\\\share'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'.'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:''",
+        "passed": true
+      },
+      {
+        "name": "physical_escape",
+        "passed": true
+      },
+      {
+        "name": "mcp_newline_initialize",
+        "passed": true
+      },
+      {
+        "name": "mcp_notifications_silent",
+        "passed": true
+      },
+      {
+        "name": "mcp_ping",
+        "passed": true
+      },
+      {
+        "name": "mcp_tools_list",
+        "passed": true
+      },
+      {
+        "name": "mcp_resolve",
+        "passed": true
+      },
+      {
+        "name": "mcp_argument_validation",
+        "passed": true
+      }
+    ]
+  }
+}

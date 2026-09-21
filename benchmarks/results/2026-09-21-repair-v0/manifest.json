@@ -1,0 +1,26 @@
+{
+  "schema": "aigx.supplied-source-repair/0.1",
+  "base_commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+  "models": [
+    "gpt-6-astra",
+    "gpt-5.6-terra",
+    "gpt-5.6-luna"
+  ],
+  "effort": "high",
+  "repeats": 1,
+  "arms": [
+    "prose",
+    "aigx"
+  ],
+  "files": [
+    "tools/aigx-lint/aigx_lint.py",
+    "tools/aigx-mcp/aigx_mcp.py"
+  ],
+  "sources_sha256": {
+    "repair.py": "1ed7c099281a43f96bba5929c33d0a54593b7b9ac94e1d5a2bed1cda939943e6",
+    "maintenance.py": "b36a973231cbf26057922e42068b8834fdd4854228c6a9ba937a70ca77b2598d",
+    "maintenance_grade.py": "9743937dfdb1bae02e488b11469dd1dbb67016aa8943d3502cec4913ad3c49ef"
+  },
+  "date_utc": "2026-09-21T21:46:18Z",
+  "codex_version": "codex-cli 0.154.0-alpha.6.2"
+}

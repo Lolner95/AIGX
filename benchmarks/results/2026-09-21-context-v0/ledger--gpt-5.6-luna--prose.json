@@ -1,0 +1,29 @@
+{
+  "id": "ledger--gpt-5.6-luna--prose",
+  "task": "ledger",
+  "requested_model": "gpt-5.6-luna",
+  "reasoning_effort": "high",
+  "arm": "prose",
+  "prompt_sha256": "ce0aa0dce766b068c1e898efb0edecd72ec090b42aea8d17a6f29c7bc7afb9ba",
+  "prompt_utf8_bytes": 1617,
+  "context_utf8_bytes": 787,
+  "context_sha256": "c5092e0b1bda861dfa0728d7c9ed1062321498323f0fc9150cbb9f6a76fb1703",
+  "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+  "grade": {
+    "passed": 161,
+    "total": 161,
+    "all_passed": true,
+    "failures": []
+  },
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 11711,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1521,
+    "reasoning_output_tokens": 1034
+  },
+  "tool_items": [],
+  "solution_sha256": "9215a05067470ae0c37ba09bc30324e1aca908d5ab5ed1e302475d6aad7afafe",
+  "elapsed_seconds": 56.665
+}

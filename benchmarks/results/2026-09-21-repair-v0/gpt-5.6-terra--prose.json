@@ -1,0 +1,120 @@
+{
+  "model": "gpt-5.6-terra",
+  "effort": "high",
+  "arm": "prose",
+  "base_commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+  "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+  "prompt_sha256": "053afe6c796290ea45542300bff63f9640417a69f6af694aeeba2ce285ba467d",
+  "prompt_utf8_bytes": 21232,
+  "context_utf8_bytes": 956,
+  "model_seconds": 152.947,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 19006,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8307,
+    "reasoning_output_tokens": 2231
+  },
+  "tool_items": [],
+  "solution_sha256": {
+    "tools/aigx-lint/aigx_lint.py": "e902dd72e67b1ad46d7ed7df68d119715be2658e8957e8c8a819b36d5f50170e",
+    "tools/aigx-mcp/aigx_mcp.py": "b193eea8bade65489e6969effbc6914a1e49511283671e89ac8c32c2bfd66ae2"
+  },
+  "grade": {
+    "passed": 22,
+    "total": 22,
+    "all_passed": true,
+    "checks": [
+      {
+        "name": "valid_genome",
+        "passed": true
+      },
+      {
+        "name": "nearest_resolution",
+        "passed": true
+      },
+      {
+        "name": "canonical_dot_alias",
+        "passed": true
+      },
+      {
+        "name": "missing_boundary_informational",
+        "passed": true
+      },
+      {
+        "name": "sibling_rule_rejected",
+        "passed": true
+      },
+      {
+        "name": "root_inheritance",
+        "passed": true
+      },
+      {
+        "name": "intermediate_scope_rejected",
+        "passed": true
+      },
+      {
+        "name": "deep_root_inheritance",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'../a/src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'a/../../src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'/a/src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'C:/a/src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'\\\\\\\\server\\\\share'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'.'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:''",
+        "passed": true
+      },
+      {
+        "name": "physical_escape",
+        "passed": true
+      },
+      {
+        "name": "mcp_newline_initialize",
+        "passed": true
+      },
+      {
+        "name": "mcp_notifications_silent",
+        "passed": true
+      },
+      {
+        "name": "mcp_ping",
+        "passed": true
+      },
+      {
+        "name": "mcp_tools_list",
+        "passed": true
+      },
+      {
+        "name": "mcp_resolve",
+        "passed": true
+      },
+      {
+        "name": "mcp_argument_validation",
+        "passed": true
+      }
+    ]
+  },
+  "elapsed_seconds": 159.746
+}

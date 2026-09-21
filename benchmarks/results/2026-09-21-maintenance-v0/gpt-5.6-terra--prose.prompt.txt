@@ -1,0 +1,6 @@
+Repair the two actual copied AIGX Python tools in this workspace. You may inspect, edit and test files using local tools. Stay within this workspace; do not use network or inspect outside paths. Only modify tools/aigx-lint/aigx_lint.py and tools/aigx-mcp/aigx_mcp.py; temporary tests may be created inside the workspace. Do not ask questions. Implement every requirement below and finish with a concise explanation.
+
+Preserve the existing Python CLI and JSON response shapes, stdlib-only dependencies, and informational exit 0 for valid unindexed resolve paths.
+For each file, applicable rules come only from its nearest ancestor genome plus the root genome. A sibling or intermediate package must not satisfy its checks. Nearest indexed boundary wins resolution, with root fallback. Paths remain repository-relative.
+Reject absolute, drive, UNC, traversal, empty and dot-only resolver paths before normalization. Accept harmless ./ aliases. Reject physical symlink or junction escapes, including an existing parent of a new file.
+MCP stdio uses one JSON-RPC object per line, not Content-Length headers. Support initialize with the requested supported 2024-11-05 version, initialized notifications without responses, ping, tools/list and aigx_resolve tools/call. Invalid tool arguments must produce protocol error -32602 or a tool result with isError=true, not a traceback.

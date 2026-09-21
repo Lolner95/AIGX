@@ -14,3 +14,6 @@ site
 # They are validated individually by tests/conformance/run.py, never as part of the repo genome.
 tests
 fixtures
+
+# Frozen model submissions are benchmark artifacts, not project genomes.
+benchmarks/results

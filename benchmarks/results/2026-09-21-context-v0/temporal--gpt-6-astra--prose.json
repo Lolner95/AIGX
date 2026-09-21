@@ -1,0 +1,29 @@
+{
+  "id": "temporal--gpt-6-astra--prose",
+  "task": "temporal",
+  "requested_model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "arm": "prose",
+  "prompt_sha256": "fc85fded6ab9ddcf180848989f828b6cfbbe7a6fec76128f56722b31059668dd",
+  "prompt_utf8_bytes": 1245,
+  "context_utf8_bytes": 454,
+  "context_sha256": "fca17f02504f2b71d4921fabc48049b57cf2e3ec9c13a9a7209cb2cd34bd4a44",
+  "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+  "grade": {
+    "passed": 322,
+    "total": 322,
+    "all_passed": true,
+    "failures": []
+  },
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 14088,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 675,
+    "reasoning_output_tokens": 347
+  },
+  "tool_items": [],
+  "solution_sha256": "b0672aab2a97aa4d436655af80703dbe501f6c67ba54e63bb7f4e0f43fcd34ca",
+  "elapsed_seconds": 25.446
+}

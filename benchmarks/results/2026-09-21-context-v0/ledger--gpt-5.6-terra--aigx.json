@@ -1,0 +1,29 @@
+{
+  "id": "ledger--gpt-5.6-terra--aigx",
+  "task": "ledger",
+  "requested_model": "gpt-5.6-terra",
+  "reasoning_effort": "high",
+  "arm": "aigx",
+  "prompt_sha256": "4edbca838933f967f6d1e077f49e83ab1b65955379337f4f2fa5605987969a55",
+  "prompt_utf8_bytes": 3258,
+  "context_utf8_bytes": 2428,
+  "context_sha256": "f9f1dc33c117810ca859c13c11e0705c570f54dbbca77940a863e6cb7dd43ab9",
+  "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+  "grade": {
+    "passed": 161,
+    "total": 161,
+    "all_passed": true,
+    "failures": []
+  },
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 13916,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 678,
+    "reasoning_output_tokens": 272
+  },
+  "tool_items": [],
+  "solution_sha256": "851f5b8c1a1a3442e9f81a2f754ffa32f4799396e6fde230a51199afd7c05a57",
+  "elapsed_seconds": 16.8
+}

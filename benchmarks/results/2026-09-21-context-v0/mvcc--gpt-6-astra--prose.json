@@ -1,0 +1,29 @@
+{
+  "id": "mvcc--gpt-6-astra--prose",
+  "task": "mvcc",
+  "requested_model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "arm": "prose",
+  "prompt_sha256": "eb873675440b07bfb2f2b0743bdaf60da602f3e6a7d70d523c23ed2201b31985",
+  "prompt_utf8_bytes": 1921,
+  "context_utf8_bytes": 1027,
+  "context_sha256": "5fa49dfe93abe7ce27ea577744439dfa36926c9b8cbb3831eb73396e9838b19f",
+  "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+  "grade": {
+    "passed": 181,
+    "total": 181,
+    "all_passed": true,
+    "failures": []
+  },
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 14209,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1262,
+    "reasoning_output_tokens": 479
+  },
+  "tool_items": [],
+  "solution_sha256": "4434ff2361c0f69c57cd7bf047b1502e8d6e2a246ae37b028bea483985711093",
+  "elapsed_seconds": 45.77
+}

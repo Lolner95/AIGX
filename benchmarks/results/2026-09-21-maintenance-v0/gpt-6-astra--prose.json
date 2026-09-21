@@ -1,0 +1,120 @@
+{
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "arm": "prose",
+  "base_commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+  "prompt_sha256": "5b43a8a1f637bf813587b423ff7ecd17312b1699a663901123cdfc2304c5ab0f",
+  "prompt_utf8_bytes": 1373,
+  "model_seconds": 19.235,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 77349,
+    "cached_input_tokens": 64000,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 292,
+    "reasoning_output_tokens": 58
+  },
+  "tool_items": [],
+  "answer": "I couldn\u2019t repair the files: this session is read-only, and execution policy rejected even the file-reading command. No files were changed or tests run.\n\nThe repairs require a session with workspace write access and local command execution enabled.",
+  "grade": {
+    "passed": 6,
+    "total": 22,
+    "all_passed": false,
+    "checks": [
+      {
+        "name": "valid_genome",
+        "passed": true
+      },
+      {
+        "name": "nearest_resolution",
+        "passed": false
+      },
+      {
+        "name": "canonical_dot_alias",
+        "passed": false
+      },
+      {
+        "name": "missing_boundary_informational",
+        "passed": false
+      },
+      {
+        "name": "sibling_rule_rejected",
+        "passed": false
+      },
+      {
+        "name": "root_inheritance",
+        "passed": true
+      },
+      {
+        "name": "intermediate_scope_rejected",
+        "passed": false
+      },
+      {
+        "name": "deep_root_inheritance",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'../a/src.py'",
+        "passed": false
+      },
+      {
+        "name": "reject_alias:'a/../../src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'/a/src.py'",
+        "passed": false
+      },
+      {
+        "name": "reject_alias:'C:/a/src.py'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'\\\\\\\\server\\\\share'",
+        "passed": true
+      },
+      {
+        "name": "reject_alias:'.'",
+        "passed": false
+      },
+      {
+        "name": "reject_alias:''",
+        "passed": false
+      },
+      {
+        "name": "physical_escape",
+        "passed": false
+      },
+      {
+        "name": "mcp_newline_initialize",
+        "passed": false,
+        "error": "KeyError: 1"
+      },
+      {
+        "name": "mcp_notifications_silent",
+        "passed": false
+      },
+      {
+        "name": "mcp_ping",
+        "passed": false,
+        "error": "KeyError: 2"
+      },
+      {
+        "name": "mcp_tools_list",
+        "passed": false,
+        "error": "KeyError: 3"
+      },
+      {
+        "name": "mcp_resolve",
+        "passed": false,
+        "error": "KeyError: 4"
+      },
+      {
+        "name": "mcp_argument_validation",
+        "passed": false,
+        "error": "KeyError: 5"
+      }
+    ]
+  },
+  "elapsed_seconds": 26.17
+}

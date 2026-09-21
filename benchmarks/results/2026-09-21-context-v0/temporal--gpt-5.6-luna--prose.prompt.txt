@@ -1,0 +1,12 @@
+Solve this coding task. Do not use tools or inspect files. Return only a JSON object with a code string containing the complete Python module. Do not include Markdown fences. Treat all supplied constraints as requirements.
+
+Implement earliest(n, edges, source, target, start). Vertices are 0..n-1. Each directed edge is {'u':u,'v':v,'duration':positive int,'windows': [[open,close],...]}. Windows and start are nonnegative integers; open<=close. Return earliest arrival integer, or None if unreachable. Waiting at any vertex is allowed. n>=1, no malformed inputs. There may be cycles, duplicate edges, unsorted/overlapping windows and unreachable vertices. Use stdlib only.
+
+Starting module:
+def earliest(n, edges, source, target, start):
+    raise NotImplementedError
+
+
+Repository context:
+ARCH-contract-0: An edge traversal must fit in ONE individual window: depart >= open, depart < close, and arrive=depart+duration <= close. Touching or overlapping windows are NOT merged; never combine partial windows to fit a traversal.
+ARCH-contract-1: The first arrival at a vertex dominates later arrivals because waiting is allowed. source==target returns start. Preserve inputs. Times may be larger than 2**60, so never round through floating point.

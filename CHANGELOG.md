@@ -9,7 +9,7 @@ All notable changes to the AIGX specification and repository are documented here
 
 - Experimental context/evidence 0.1: scoped expanded-rule packets, byte-budget accounting, content fingerprints, freshness, immutable decisions/contributions, explicit verification receipts, and Agent Trace import.
 - Optional Codex apply_patch provenance observer; unknown reasoning effort remains unknown.
-- Paired Astra/Terra/Luna coding benchmark harness with deterministic behavioral oracles and auditable usage/results.
+- Paired Astra/Terra/Luna coding and real-source repair benchmarks with deterministic behavioral oracles, auditable usage/results, explicit infrastructure exclusions, and a synthetic scope scaling probe.
 
 ### Fixed
 

@@ -155,18 +155,23 @@
   </file>
   <file path="benchmarks/context_v0/cases.py" domain="tooling">
     <role>Frozen benchmark contracts and independent deterministic oracles</role>
-    <check>ARCH-tools-zero-dep</check>
+    <check>ARCH-benchmark-evidence</check>
   </file>
   <file path="benchmarks/context_v0/grade.py" domain="tooling">
     <role>Isolated evaluation of candidate module behavior</role>
-    <check>ARCH-tools-zero-dep</check>
+    <check>ARCH-benchmark-evidence</check>
   </file>
   <file path="benchmarks/context_v0/run.py" domain="tooling">
     <role>Paired model benchmark launcher and reproducible results</role>
-    <check>ARCH-tools-zero-dep</check>
+    <check>ARCH-benchmark-evidence</check>
   </file>
   <file path="tests/test_benchmark_oracles.py" domain="tooling">
     <role>Analytical benchmark oracle regression checks</role>
-    <check>ARCH-tools-zero-dep</check>
+    <check>ARCH-benchmark-evidence</check>
   </file>
+  <file path="benchmarks/context_v0/maintenance.py" domain="tooling"><role>Agentic repair benchmark launcher; report policy failures as infrastructure failures</role><check>ARCH-benchmark-evidence</check></file>
+  <file path="benchmarks/context_v0/maintenance_grade.py" domain="tooling"><role>Withheld black-box repair grader calibrated against reference tools</role><check>ARCH-benchmark-evidence</check></file>
+  <file path="benchmarks/context_v0/repair.py" domain="tooling"><role>Supplied-source repair fallback with immutable model outputs</role><check>ARCH-benchmark-evidence</check></file>
+  <file path="benchmarks/context_v0/scale.mjs" domain="tooling"><role>Synthetic metadata scope scaling probe, not a production source-corpus benchmark</role><check>ARCH-benchmark-evidence</check></file>
+  <file path="tests/test_maintenance_grader.py" domain="tooling"><role>Reference calibration prevents repair grader regressions</role><check>ARCH-benchmark-evidence</check></file>
 </aigx-files>

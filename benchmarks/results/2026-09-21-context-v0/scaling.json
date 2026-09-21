@@ -1,0 +1,93 @@
+{
+  "schema": "aigx.scale-probe/0.1",
+  "runtime": "v22.20.0",
+  "platform": "win32",
+  "description": "Synthetic metadata-only index scale. Only f0.py in each shard exists; no claim of a validated 50k-source-file repository. Context hashes applicable files and runs git; full parse returns a simpler boundary. No model calls. Host load and warm filesystem caches affect timings.",
+  "rows": [
+    {
+      "shards": 1,
+      "indexed_entries": 51,
+      "materialized_source_files": 1,
+      "whole_parse_resolve_ms": [
+        82.94190000000003,
+        48.851099999999974,
+        52.48960000000005
+      ],
+      "scoped_cold_ms": 271.16859999999997,
+      "scoped_warm_ms": [
+        187.9923,
+        198.6724999999999,
+        206.48789999999985,
+        202.73469999999998,
+        194.62110000000007,
+        183.13789999999995,
+        168.82349999999997,
+        198.29939999999988,
+        177.55819999999994,
+        205.36340000000018
+      ],
+      "scoped_warm_p50_ms": 194.62110000000007,
+      "scoped_warm_p95_ms": 206.48789999999985,
+      "packet_utf8_bytes": 2038,
+      "applicable_sources": 6,
+      "status": "complete"
+    },
+    {
+      "shards": 100,
+      "indexed_entries": 5001,
+      "materialized_source_files": 100,
+      "whole_parse_resolve_ms": [
+        2759.0267999999996,
+        2689.0069000000003,
+        2358.4578
+      ],
+      "scoped_cold_ms": 227.53870000000097,
+      "scoped_warm_ms": [
+        216.83510000000024,
+        201.85080000000016,
+        242.3760000000002,
+        194.9976999999999,
+        181.46690000000126,
+        226.8096000000005,
+        199.9880000000012,
+        186.1851999999999,
+        176.57879999999932,
+        174.27260000000024
+      ],
+      "scoped_warm_p50_ms": 194.9976999999999,
+      "scoped_warm_p95_ms": 242.3760000000002,
+      "packet_utf8_bytes": 2038,
+      "applicable_sources": 6,
+      "status": "complete"
+    },
+    {
+      "shards": 1000,
+      "indexed_entries": 50001,
+      "materialized_source_files": 1000,
+      "whole_parse_resolve_ms": [
+        25611.342600000004,
+        18643.156400000007,
+        20003.176000000007
+      ],
+      "scoped_cold_ms": 165.66730000000098,
+      "scoped_warm_ms": [
+        151.8514000000141,
+        163.75939999999537,
+        176.85990000001038,
+        161.14190000000235,
+        157.1084000000119,
+        147.79379999999946,
+        159.2853999999934,
+        148.2097999999969,
+        165.99629999999888,
+        164.69749999999476
+      ],
+      "scoped_warm_p50_ms": 159.2853999999934,
+      "scoped_warm_p95_ms": 176.85990000001038,
+      "packet_utf8_bytes": 2038,
+      "applicable_sources": 6,
+      "status": "complete"
+    }
+  ],
+  "script_sha256": "194c9849749f9392f34c2d39d2f7ce78f3f10f75d1935255cd13b5e941e0a841"
+}

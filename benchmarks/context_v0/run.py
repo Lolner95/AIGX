@@ -43,7 +43,7 @@ def check_code(code):
             names=[n.name for n in node.names] if isinstance(node,ast.Import) else [node.module or '']
             if any(n.split('.')[0] not in allowed for n in names):raise ValueError('unsupported benchmark import')
         if isinstance(node,ast.Name) and node.id in {'open','eval','exec','compile','__import__','globals','locals','getattr','setattr','delattr','input','breakpoint'}:raise ValueError('unsupported benchmark primitive')
-        if isinstance(node,ast.Attribute) and node.attr.startswith('__'):raise ValueError('unsupported reflective attribute')
+        if isinstance(node,ast.Attribute) and node.attr.startswith('__') and node.attr not in {'__getitem__','__contains__','__len__'}:raise ValueError('unsupported reflective attribute: '+node.attr)
 
 
 def run_one(output,model,arm,name,timeout):
@@ -76,9 +76,11 @@ def run_one(output,model,arm,name,timeout):
             answers=[i['text'] for i in items if i.get('type')=='agent_message']
             if process.returncode or not answers:raise ValueError('model run failed: '+process.stderr[-1200:]+' '+process.stdout[-1200:])
             if report['tool_items']:raise ValueError('tool-free protocol violated')
-            code=json.loads(answers[-1])['code'];check_code(code)
+            (output/(identity+'.response.json')).write_text(answers[-1],encoding='utf-8')
+            code=json.loads(answers[-1])['code']
             candidate=output/(identity+'.py');candidate.write_text(code,encoding='utf-8')
             report['solution_sha256']=sha(code)
+            check_code(code)
             environment={k:v for k,v in os.environ.items() if k in ['PATH','Path','SystemRoot','SYSTEMROOT','TEMP','TMP']}
             environment['PYTHONIOENCODING']='utf-8'
             graded=subprocess.run([sys.executable,str(HERE/'grade.py'),name,str(candidate)],cwd=root,env=environment,capture_output=True,text=True,encoding='utf-8',timeout=45)

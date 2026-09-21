@@ -1,0 +1,13 @@
+Solve this coding task. Do not use tools or inspect files. Return only a JSON object with a code string containing the complete Python module. Do not include Markdown fences. Treat all supplied constraints as requirements.
+
+Implement run(initial, commands). initial maps account names to nonnegative integer balances. Commands are dicts: transfer has op='transfer', id, src, dst, amount; balance has op='balance', account. Return {'results': per-command results, 'balances': final balances}. Transfer success returns {'ok': True}; any rejected transfer returns {'error': CODE}. Balance returns the integer or {'error':'account'}. Inputs follow these shapes; transfer fields may have invalid types. Use Python standard library only.
+
+Starting module:
+def run(initial, commands):
+    raise NotImplementedError
+
+
+Repository context:
+ARCH-contract-0: Transfer validation order: amount must be type int (bool rejected) and >0 or error amount; src/dst must be strings naming existing accounts or error account; id must be a nonempty string or error id. Invalid unhashable fields must never crash.
+ARCH-contract-1: After validation, an already successful id with exactly the same (src,dst,amount) is successful without moving money, even if current funds are insufficient. Reusing a successful id with a different tuple returns conflict. Rejected ids are never remembered.
+ARCH-contract-2: A new transfer requires sufficient source funds (error funds otherwise); same-account transfers still check funds but preserve balances. Each command is atomic, initial and commands must not be mutated, integer precision is unlimited.

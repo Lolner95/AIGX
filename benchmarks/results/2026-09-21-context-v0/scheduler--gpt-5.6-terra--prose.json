@@ -1,0 +1,29 @@
+{
+  "id": "scheduler--gpt-5.6-terra--prose",
+  "task": "scheduler",
+  "requested_model": "gpt-5.6-terra",
+  "reasoning_effort": "high",
+  "arm": "prose",
+  "prompt_sha256": "3916d37bbbc7677d4a92ed2ba839468a86cdd449241c4a7ccc0d13a76574c31f",
+  "prompt_utf8_bytes": 1567,
+  "context_utf8_bytes": 811,
+  "context_sha256": "d2f582f2eb9cba6fdccc3d0501cd3a190f77bffc9c7a37f38f6d5c4e39388f70",
+  "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+  "grade": {
+    "passed": 162,
+    "total": 162,
+    "all_passed": true,
+    "failures": []
+  },
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 13047,
+    "cached_input_tokens": 9984,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 806,
+    "reasoning_output_tokens": 301
+  },
+  "tool_items": [],
+  "solution_sha256": "ddf92ed70da63311e763cef196673e27a8606a10daf2970958544977d937f993",
+  "elapsed_seconds": 19.459
+}

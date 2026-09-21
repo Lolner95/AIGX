@@ -1,0 +1,277 @@
+[
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/ledger--gpt-5.6-luna--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/ledger--gpt-5.6-luna--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/ledger--gpt-5.6-terra--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/ledger--gpt-5.6-terra--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/ledger--gpt-6-astra--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/ledger--gpt-6-astra--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/mvcc--gpt-5.6-luna--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/mvcc--gpt-5.6-luna--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/mvcc--gpt-5.6-terra--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/mvcc--gpt-5.6-terra--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/mvcc--gpt-6-astra--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/mvcc--gpt-6-astra--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/scheduler--gpt-5.6-luna--aigx.json",
+    "checks": {
+      "prompt": true
+    },
+    "ungraded": true
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/scheduler--gpt-5.6-luna--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/scheduler--gpt-5.6-terra--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/scheduler--gpt-5.6-terra--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/scheduler--gpt-6-astra--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/scheduler--gpt-6-astra--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/temporal--gpt-5.6-luna--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/temporal--gpt-5.6-luna--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/temporal--gpt-5.6-terra--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/temporal--gpt-5.6-terra--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/temporal--gpt-6-astra--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-context-v0/temporal--gpt-6-astra--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-luna-scheduler-followup/scheduler--gpt-5.6-luna--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-luna-scheduler-followup/scheduler--gpt-5.6-luna--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-preliminary-smoke/temporal--gpt-5.6-luna--aigx.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-preliminary-smoke/temporal--gpt-5.6-luna--prose.json",
+    "checks": {
+      "prompt": true,
+      "solution": true
+    },
+    "ungraded": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-repair-v0/gpt-5.6-luna--aigx.json",
+    "checks": {
+      "prompt": true,
+      "tools/aigx-lint/aigx_lint.py": true,
+      "tools/aigx-mcp/aigx_mcp.py": true
+    },
+    "compilation_failure": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-repair-v0/gpt-5.6-luna--prose.json",
+    "checks": {
+      "prompt": true,
+      "tools/aigx-lint/aigx_lint.py": true,
+      "tools/aigx-mcp/aigx_mcp.py": true
+    },
+    "compilation_failure": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-repair-v0/gpt-5.6-terra--aigx.json",
+    "checks": {
+      "prompt": true
+    },
+    "compilation_failure": true
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-repair-v0/gpt-5.6-terra--prose.json",
+    "checks": {
+      "prompt": true,
+      "tools/aigx-lint/aigx_lint.py": true,
+      "tools/aigx-mcp/aigx_mcp.py": true
+    },
+    "compilation_failure": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-repair-v0/gpt-6-astra--aigx.json",
+    "checks": {
+      "prompt": true,
+      "tools/aigx-lint/aigx_lint.py": true,
+      "tools/aigx-mcp/aigx_mcp.py": true
+    },
+    "compilation_failure": false
+  },
+  {
+    "result": "benchmarks/results/2026-09-21-repair-v0/gpt-6-astra--prose.json",
+    "checks": {
+      "prompt": true,
+      "tools/aigx-lint/aigx_lint.py": true,
+      "tools/aigx-mcp/aigx_mcp.py": true
+    },
+    "compilation_failure": false
+  }
+]

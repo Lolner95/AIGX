@@ -1,0 +1,22 @@
+{
+  "schema": "aigx.benchmark/0.1",
+  "date_utc": "2026-09-21T21:47:38Z",
+  "models": [
+    "gpt-5.6-luna"
+  ],
+  "arms": [
+    "prose",
+    "aigx"
+  ],
+  "tasks": [
+    "scheduler"
+  ],
+  "repeats": 1,
+  "seed": 9212026,
+  "case_source_sha256": "c4b1a63d28d5ce2262bc2e3140ec20abebc1651695ac6cd1fa83c79660688662",
+  "runner_source_sha256": "84b1d6a6ced85a2fb96c14bfaabe608d04bde8ff582710693bacfbd9fa4b93b6",
+  "commit": "96770158e6a2415b4efa32948bae1080f3e57173",
+  "dirty": true,
+  "codex_version": "codex-cli 0.154.0-alpha.6.2",
+  "scope": "tool-free function implementation with identical semantic constraints in prose versus generated AIGX JSON; no retrieval or agentic editing measurement; one sample per cell; cache and shared concurrency affect timings"
+}

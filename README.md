@@ -376,3 +376,5 @@ permissive tools, so AIGX can be adopted and reimplemented by anyone, for anythi
 ## Experimental context and evidence
 
 `aigx context`, `history`, `record`, `verify`, and `import-trace` provide scoped rules, decisions, code fingerprints, verification receipts, and model contribution history. See [the guide](docs/context-v0.md) for commands, optional Codex capture, budget semantics and coverage limits.
+
+Measured experiments and limitations: [implementation and benchmark report](docs/research/2026-09-21-implementation-and-benchmarks.md).

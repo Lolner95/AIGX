@@ -1,0 +1,628 @@
+[
+  {
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "arm": "prose",
+    "base_commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+    "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+    "prompt_sha256": "053afe6c796290ea45542300bff63f9640417a69f6af694aeeba2ce285ba467d",
+    "prompt_utf8_bytes": 21232,
+    "context_utf8_bytes": 956,
+    "model_seconds": 285.366,
+    "exit_code": 0,
+    "usage": {
+      "input_tokens": 19863,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9346,
+      "reasoning_output_tokens": 2588
+    },
+    "tool_items": [],
+    "solution_sha256": {
+      "tools/aigx-lint/aigx_lint.py": "c1fc45e4531c6e481ecbe16d40a806aba10b5873881211b4becdf417c7442a4a",
+      "tools/aigx-mcp/aigx_mcp.py": "39f18d8dd38c123b3eea2db52cc718fbe71c9389ef9c519f230ce014944e8fc5"
+    },
+    "grade": {
+      "passed": 22,
+      "total": 22,
+      "all_passed": true,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": true
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": true
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": true
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": true
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": true
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": true
+        },
+        {
+          "name": "physical_escape",
+          "passed": true
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": true
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": true
+        },
+        {
+          "name": "mcp_ping",
+          "passed": true
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": true
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": true
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": true
+        }
+      ]
+    },
+    "elapsed_seconds": 289.665
+  },
+  {
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "arm": "aigx",
+    "base_commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+    "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+    "prompt_sha256": "3e67a4ab0d9f51b2ca919f254b8b7c21df22c8ee8ecc71afa6e0bc7e5ba4d916",
+    "prompt_utf8_bytes": 23518,
+    "context_utf8_bytes": 3242,
+    "model_seconds": 225.535,
+    "exit_code": 0,
+    "usage": {
+      "input_tokens": 20719,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7380,
+      "reasoning_output_tokens": 1034
+    },
+    "tool_items": [],
+    "solution_sha256": {
+      "tools/aigx-lint/aigx_lint.py": "1aedea9c9084387428b61a9679ada1a82a5724d49fc2d419010a462d9d59b8de",
+      "tools/aigx-mcp/aigx_mcp.py": "2d36b6c61d7baf4c1602d6c65158e206e0260d541fb530e6ab08877760947492"
+    },
+    "grade": {
+      "passed": 22,
+      "total": 22,
+      "all_passed": true,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": true
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": true
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": true
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": true
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": true
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": true
+        },
+        {
+          "name": "physical_escape",
+          "passed": true
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": true
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": true
+        },
+        {
+          "name": "mcp_ping",
+          "passed": true
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": true
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": true
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": true
+        }
+      ]
+    },
+    "elapsed_seconds": 231.268
+  },
+  {
+    "model": "gpt-5.6-terra",
+    "effort": "high",
+    "arm": "aigx",
+    "base_commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+    "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+    "prompt_sha256": "3e67a4ab0d9f51b2ca919f254b8b7c21df22c8ee8ecc71afa6e0bc7e5ba4d916",
+    "prompt_utf8_bytes": 23518,
+    "context_utf8_bytes": 3242,
+    "model_seconds": 144.562,
+    "exit_code": 0,
+    "usage": {
+      "input_tokens": 19965,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7672,
+      "reasoning_output_tokens": 1928
+    },
+    "tool_items": [],
+    "solution_sha256": {},
+    "error": "SyntaxError: invalid syntax (tools/aigx-lint/aigx_lint.py, line 364)",
+    "grade": {
+      "all_passed": false
+    },
+    "elapsed_seconds": 144.586
+  },
+  {
+    "model": "gpt-5.6-terra",
+    "effort": "high",
+    "arm": "prose",
+    "base_commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+    "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+    "prompt_sha256": "053afe6c796290ea45542300bff63f9640417a69f6af694aeeba2ce285ba467d",
+    "prompt_utf8_bytes": 21232,
+    "context_utf8_bytes": 956,
+    "model_seconds": 152.947,
+    "exit_code": 0,
+    "usage": {
+      "input_tokens": 19006,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8307,
+      "reasoning_output_tokens": 2231
+    },
+    "tool_items": [],
+    "solution_sha256": {
+      "tools/aigx-lint/aigx_lint.py": "e902dd72e67b1ad46d7ed7df68d119715be2658e8957e8c8a819b36d5f50170e",
+      "tools/aigx-mcp/aigx_mcp.py": "b193eea8bade65489e6969effbc6914a1e49511283671e89ac8c32c2bfd66ae2"
+    },
+    "grade": {
+      "passed": 22,
+      "total": 22,
+      "all_passed": true,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": true
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": true
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": true
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": true
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": true
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": true
+        },
+        {
+          "name": "physical_escape",
+          "passed": true
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": true
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": true
+        },
+        {
+          "name": "mcp_ping",
+          "passed": true
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": true
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": true
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": true
+        }
+      ]
+    },
+    "elapsed_seconds": 159.746
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "effort": "high",
+    "arm": "prose",
+    "base_commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+    "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+    "prompt_sha256": "053afe6c796290ea45542300bff63f9640417a69f6af694aeeba2ce285ba467d",
+    "prompt_utf8_bytes": 21232,
+    "context_utf8_bytes": 956,
+    "model_seconds": 234.016,
+    "exit_code": 0,
+    "usage": {
+      "input_tokens": 17330,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12752,
+      "reasoning_output_tokens": 6732
+    },
+    "tool_items": [],
+    "solution_sha256": {
+      "tools/aigx-lint/aigx_lint.py": "5cf4c46082ff263837850bce4166cf01181220e15fbea7d52d3da435da1bb3e4",
+      "tools/aigx-mcp/aigx_mcp.py": "c0cc5a24c3dc9036f6c040330c14b048c9dca717201c20f8d87780f53cb5ae44"
+    },
+    "grade": {
+      "passed": 22,
+      "total": 22,
+      "all_passed": true,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": true
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": true
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": true
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": true
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": true
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": true
+        },
+        {
+          "name": "physical_escape",
+          "passed": true
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": true
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": true
+        },
+        {
+          "name": "mcp_ping",
+          "passed": true
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": true
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": true
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": true
+        }
+      ]
+    },
+    "elapsed_seconds": 242.324
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "effort": "high",
+    "arm": "aigx",
+    "base_commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+    "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+    "prompt_sha256": "3e67a4ab0d9f51b2ca919f254b8b7c21df22c8ee8ecc71afa6e0bc7e5ba4d916",
+    "prompt_utf8_bytes": 23518,
+    "context_utf8_bytes": 3242,
+    "model_seconds": 571.212,
+    "exit_code": 0,
+    "usage": {
+      "input_tokens": 32241,
+      "cached_input_tokens": 18176,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5555,
+      "reasoning_output_tokens": 0
+    },
+    "tool_items": [],
+    "solution_sha256": {
+      "tools/aigx-lint/aigx_lint.py": "46f045d387d2403b855c5b80e0f9bfb67174a2fd687e149f38de40862d78ca5a",
+      "tools/aigx-mcp/aigx_mcp.py": "f538dd76481692da72bba15485b9733fc3b3a42463c4f8f47e78a9a8be5c6c60"
+    },
+    "grade": {
+      "passed": 22,
+      "total": 22,
+      "all_passed": true,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": true
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": true
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": true
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": true
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": true
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": true
+        },
+        {
+          "name": "physical_escape",
+          "passed": true
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": true
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": true
+        },
+        {
+          "name": "mcp_ping",
+          "passed": true
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": true
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": true
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": true
+        }
+      ]
+    },
+    "elapsed_seconds": 576.432
+  }
+]

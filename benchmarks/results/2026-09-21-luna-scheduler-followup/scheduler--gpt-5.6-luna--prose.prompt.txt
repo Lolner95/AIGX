@@ -1,0 +1,13 @@
+Solve this coding task. Do not use tools or inspect files. Return only a JSON object with a code string containing the complete Python module. Do not include Markdown fences. Treat all supplied constraints as requirements.
+
+Implement choose(jobs, capacity). jobs is a list of <=16 dicts: id (unique string), start/end (nonnegative integers, start<=end), demand (positive integer), profit (any integer), requires (list of job ids). capacity is a nonnegative integer. Return a sorted list of chosen ids maximizing total profit subject to resource capacity and dependencies. Missing dependencies and dependency cycles can occur. No input mutation. Stdlib only.
+
+Starting module:
+def choose(jobs, capacity):
+    raise NotImplementedError
+
+
+Repository context:
+ARCH-contract-0: Dependencies mean selection closure, not temporal precedence. A selected job requires ALL named jobs selected; missing ids make it impossible. Cycles are allowed when selected together. Negative-profit jobs may enable profitable dependents.
+ARCH-contract-1: Resource intervals are half-open [start,end). Empty intervals consume no resource even when demand>capacity. Capacity is checked at every time; simultaneous endings free capacity before starts. Jobs may have huge integer times/profits; no float rounding.
+ARCH-contract-2: Among maximum-profit feasible subsets choose lexicographically smallest tuple of sorted ids using Python string order. The empty subset is feasible and beats nonempty zero-profit ties when lexicographically smaller. Do not break ties by cardinality or input order.

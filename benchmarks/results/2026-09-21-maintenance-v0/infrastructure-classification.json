@@ -1,0 +1,44 @@
+[
+  {
+    "file": "gpt-5.6-luna--aigx.json",
+    "classification": "infrastructure_invalid",
+    "source_files_unchanged": true,
+    "reason": "Child tool execution/read/write policy denied access. Exclude from model correctness comparisons.",
+    "answer": "I couldn\u2019t complete the repair because the workspace is mounted read-only and the local command runner is blocked by policy\u2014even for inspection. No files were modified."
+  },
+  {
+    "file": "gpt-5.6-luna--prose.json",
+    "classification": "infrastructure_invalid",
+    "source_files_unchanged": true,
+    "reason": "Child tool execution/read/write policy denied access. Exclude from model correctness comparisons.",
+    "answer": "I couldn\u2019t complete the repair because the workspace policy denied both reading and editing files (`os error 5: Access denied`) and rejected all local shell commands. No files were modified."
+  },
+  {
+    "file": "gpt-5.6-terra--aigx.json",
+    "classification": "infrastructure_invalid",
+    "source_files_unchanged": true,
+    "reason": "Child tool execution/read/write policy denied access. Exclude from model correctness comparisons.",
+    "answer": "Blocked by the workspace permission profile: reads and edits of the two requested files are denied (\u201cAccess denied\u201d), so I could not inspect, modify, or test them. No files were changed."
+  },
+  {
+    "file": "gpt-5.6-terra--prose.json",
+    "classification": "infrastructure_invalid",
+    "source_files_unchanged": true,
+    "reason": "Child tool execution/read/write policy denied access. Exclude from model correctness comparisons.",
+    "answer": "Blocked by the session\u2019s enforced read-only filesystem and command-execution policy: all local commands are rejected before execution, so I cannot inspect, edit, or test the two requested files."
+  },
+  {
+    "file": "gpt-6-astra--aigx.json",
+    "classification": "infrastructure_invalid",
+    "source_files_unchanged": true,
+    "reason": "Child tool execution/read/write policy denied access. Exclude from model correctness comparisons.",
+    "answer": "I couldn\u2019t repair the files because this session has a read-only filesystem policy, and even the command to read `tools/aigx-lint/aigx_lint.py` was rejected as \u201cblocked by policy.\u201d\n\nNeither file was modified, and no tests ran. Completing the repair requires a session with workspace editing and local command execution enabled."
+  },
+  {
+    "file": "gpt-6-astra--prose.json",
+    "classification": "infrastructure_invalid",
+    "source_files_unchanged": true,
+    "reason": "Child tool execution/read/write policy denied access. Exclude from model correctness comparisons.",
+    "answer": "I couldn\u2019t repair the files: this session is read-only, and execution policy rejected even the file-reading command. No files were changed or tests run.\n\nThe repairs require a session with workspace write access and local command execution enabled."
+  }
+]

@@ -1,0 +1,692 @@
+[
+  {
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "arm": "prose",
+    "usage": {
+      "input_tokens": 77349,
+      "cached_input_tokens": 64000,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 292,
+      "reasoning_output_tokens": 58
+    },
+    "model_seconds": 19.235,
+    "elapsed_seconds": 26.17,
+    "grade": {
+      "passed": 6,
+      "total": 22,
+      "all_passed": false,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": false
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": false
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": false
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": false
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": false
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": false
+        },
+        {
+          "name": "physical_escape",
+          "passed": false
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": false,
+          "error": "KeyError: 1"
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": false
+        },
+        {
+          "name": "mcp_ping",
+          "passed": false,
+          "error": "KeyError: 2"
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": false,
+          "error": "KeyError: 3"
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": false,
+          "error": "KeyError: 4"
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": false,
+          "error": "KeyError: 5"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "arm": "aigx",
+    "usage": {
+      "input_tokens": 81188,
+      "cached_input_tokens": 67072,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 305,
+      "reasoning_output_tokens": 58
+    },
+    "model_seconds": 19.683,
+    "elapsed_seconds": 26.72,
+    "grade": {
+      "passed": 6,
+      "total": 22,
+      "all_passed": false,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": false
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": false
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": false
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": false
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": false
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": false
+        },
+        {
+          "name": "physical_escape",
+          "passed": false
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": false,
+          "error": "KeyError: 1"
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": false
+        },
+        {
+          "name": "mcp_ping",
+          "passed": false,
+          "error": "KeyError: 2"
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": false,
+          "error": "KeyError: 3"
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": false,
+          "error": "KeyError: 4"
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": false,
+          "error": "KeyError: 5"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "gpt-5.6-terra",
+    "effort": "high",
+    "arm": "aigx",
+    "usage": {
+      "input_tokens": 146346,
+      "cached_input_tokens": 100608,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1330,
+      "reasoning_output_tokens": 696
+    },
+    "model_seconds": 41.059,
+    "elapsed_seconds": 48.813,
+    "grade": {
+      "passed": 6,
+      "total": 22,
+      "all_passed": false,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": false
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": false
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": false
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": false
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": false
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": false
+        },
+        {
+          "name": "physical_escape",
+          "passed": false
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": false,
+          "error": "KeyError: 1"
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": false
+        },
+        {
+          "name": "mcp_ping",
+          "passed": false,
+          "error": "KeyError: 2"
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": false,
+          "error": "KeyError: 3"
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": false,
+          "error": "KeyError: 4"
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": false,
+          "error": "KeyError: 5"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "gpt-5.6-terra",
+    "effort": "high",
+    "arm": "prose",
+    "usage": {
+      "input_tokens": 121580,
+      "cached_input_tokens": 94464,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 987,
+      "reasoning_output_tokens": 425
+    },
+    "model_seconds": 30.644,
+    "elapsed_seconds": 37.455,
+    "grade": {
+      "passed": 6,
+      "total": 22,
+      "all_passed": false,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": false
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": false
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": false
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": false
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": false
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": false
+        },
+        {
+          "name": "physical_escape",
+          "passed": false
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": false,
+          "error": "KeyError: 1"
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": false
+        },
+        {
+          "name": "mcp_ping",
+          "passed": false,
+          "error": "KeyError: 2"
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": false,
+          "error": "KeyError: 3"
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": false,
+          "error": "KeyError: 4"
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": false,
+          "error": "KeyError: 5"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "effort": "high",
+    "arm": "prose",
+    "usage": {
+      "input_tokens": 157883,
+      "cached_input_tokens": 126464,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2344,
+      "reasoning_output_tokens": 1496
+    },
+    "model_seconds": 58.428,
+    "elapsed_seconds": 64.765,
+    "grade": {
+      "passed": 6,
+      "total": 22,
+      "all_passed": false,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": false
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": false
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": false
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": false
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": false
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": false
+        },
+        {
+          "name": "physical_escape",
+          "passed": false
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": false,
+          "error": "KeyError: 1"
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": false
+        },
+        {
+          "name": "mcp_ping",
+          "passed": false,
+          "error": "KeyError: 2"
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": false,
+          "error": "KeyError: 3"
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": false,
+          "error": "KeyError: 4"
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": false,
+          "error": "KeyError: 5"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "effort": "high",
+    "arm": "aigx",
+    "usage": {
+      "input_tokens": 418887,
+      "cached_input_tokens": 376064,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3380,
+      "reasoning_output_tokens": 1837
+    },
+    "model_seconds": 81.171,
+    "elapsed_seconds": 87.106,
+    "grade": {
+      "passed": 6,
+      "total": 22,
+      "all_passed": false,
+      "checks": [
+        {
+          "name": "valid_genome",
+          "passed": true
+        },
+        {
+          "name": "nearest_resolution",
+          "passed": false
+        },
+        {
+          "name": "canonical_dot_alias",
+          "passed": false
+        },
+        {
+          "name": "missing_boundary_informational",
+          "passed": false
+        },
+        {
+          "name": "sibling_rule_rejected",
+          "passed": false
+        },
+        {
+          "name": "root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "intermediate_scope_rejected",
+          "passed": false
+        },
+        {
+          "name": "deep_root_inheritance",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'../a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'a/../../src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'/a/src.py'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:'C:/a/src.py'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'\\\\\\\\server\\\\share'",
+          "passed": true
+        },
+        {
+          "name": "reject_alias:'.'",
+          "passed": false
+        },
+        {
+          "name": "reject_alias:''",
+          "passed": false
+        },
+        {
+          "name": "physical_escape",
+          "passed": false
+        },
+        {
+          "name": "mcp_newline_initialize",
+          "passed": false,
+          "error": "KeyError: 1"
+        },
+        {
+          "name": "mcp_notifications_silent",
+          "passed": false
+        },
+        {
+          "name": "mcp_ping",
+          "passed": false,
+          "error": "KeyError: 2"
+        },
+        {
+          "name": "mcp_tools_list",
+          "passed": false,
+          "error": "KeyError: 3"
+        },
+        {
+          "name": "mcp_resolve",
+          "passed": false,
+          "error": "KeyError: 4"
+        },
+        {
+          "name": "mcp_argument_validation",
+          "passed": false,
+          "error": "KeyError: 5"
+        }
+      ]
+    },
+    "error": null
+  }
+]

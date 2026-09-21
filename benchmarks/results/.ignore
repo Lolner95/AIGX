@@ -1,0 +1,5 @@
+# Frozen submissions include obsolete and invalid code. Keep ordinary rg searches
+# focused on maintained sources; use rg --no-ignore here for an explicit audit.
+*
+!.ignore
+!README.md

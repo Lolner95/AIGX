@@ -35,6 +35,12 @@ The Node API exports `buildContext`, `createContextResolver`, `recordContext`, `
 modules so an installed CLI does not depend on a repository checkout. Run `npm run core:sync` after
 editing canonical parser modules; CI checks they match byte for byte.
 
+A packet supplements the repository's bootstrap instructions. Agents must still read the configured
+`protocol.aigx`, agent instructions and other required startup documents. The packet expands the
+checks attached to requested paths; it does not automatically inject every unreferenced rule or
+replace a full genome lint. `complete` describes construction of that selected packet, not complete
+knowledge of the repository. Inspect gaps and run the validator before treating a genome as valid.
+
 ## What a packet contains
 
 - Schema `aigx.context/0.1`, a deterministic packet id, and a task description.

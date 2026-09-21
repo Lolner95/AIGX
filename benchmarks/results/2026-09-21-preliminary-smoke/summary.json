@@ -1,0 +1,36 @@
+[
+  {
+    "model": "gpt-5.6-luna",
+    "effort": "high",
+    "arm": "prose",
+    "tasks_passed": 1,
+    "tasks": 1,
+    "cases_passed": 322,
+    "cases": 322,
+    "run_errors": 0,
+    "elapsed_seconds_sum": 20.2,
+    "usage": {
+      "input_tokens": 11662,
+      "cached_input_tokens": 0,
+      "output_tokens": 730,
+      "reasoning_output_tokens": 430
+    }
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "effort": "high",
+    "arm": "aigx",
+    "tasks_passed": 1,
+    "tasks": 1,
+    "cases_passed": 322,
+    "cases": 322,
+    "run_errors": 0,
+    "elapsed_seconds_sum": 18.729,
+    "usage": {
+      "input_tokens": 12241,
+      "cached_input_tokens": 0,
+      "output_tokens": 661,
+      "reasoning_output_tokens": 337
+    }
+  }
+]

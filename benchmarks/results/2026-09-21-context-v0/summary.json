@@ -1,0 +1,104 @@
+[
+  {
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "arm": "prose",
+    "tasks_passed": 4,
+    "tasks": 4,
+    "cases_passed": 826,
+    "cases": 826,
+    "run_errors": 0,
+    "elapsed_seconds_sum": 140.43,
+    "usage": {
+      "input_tokens": 56663,
+      "cached_input_tokens": 0,
+      "output_tokens": 3892,
+      "reasoning_output_tokens": 1702
+    }
+  },
+  {
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "arm": "aigx",
+    "tasks_passed": 4,
+    "tasks": 4,
+    "cases_passed": 826,
+    "cases": 826,
+    "run_errors": 0,
+    "elapsed_seconds_sum": 115.157,
+    "usage": {
+      "input_tokens": 59159,
+      "cached_input_tokens": 0,
+      "output_tokens": 2878,
+      "reasoning_output_tokens": 794
+    }
+  },
+  {
+    "model": "gpt-5.6-terra",
+    "effort": "high",
+    "arm": "prose",
+    "tasks_passed": 4,
+    "tasks": 4,
+    "cases_passed": 826,
+    "cases": 826,
+    "run_errors": 0,
+    "elapsed_seconds_sum": 108.439,
+    "usage": {
+      "input_tokens": 53003,
+      "cached_input_tokens": 19968,
+      "output_tokens": 4646,
+      "reasoning_output_tokens": 2540
+    }
+  },
+  {
+    "model": "gpt-5.6-terra",
+    "effort": "high",
+    "arm": "aigx",
+    "tasks_passed": 4,
+    "tasks": 4,
+    "cases_passed": 826,
+    "cases": 826,
+    "run_errors": 0,
+    "elapsed_seconds_sum": 102.281,
+    "usage": {
+      "input_tokens": 55616,
+      "cached_input_tokens": 12032,
+      "output_tokens": 3657,
+      "reasoning_output_tokens": 1683
+    }
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "effort": "high",
+    "arm": "prose",
+    "tasks_passed": 4,
+    "tasks": 4,
+    "cases_passed": 826,
+    "cases": 826,
+    "run_errors": 0,
+    "elapsed_seconds_sum": 233.51,
+    "usage": {
+      "input_tokens": 46850,
+      "cached_input_tokens": 0,
+      "output_tokens": 7078,
+      "reasoning_output_tokens": 4831
+    }
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "effort": "high",
+    "arm": "aigx",
+    "tasks_passed": 3,
+    "tasks": 4,
+    "cases_passed": 664,
+    "cases": 664,
+    "run_errors": 1,
+    "elapsed_seconds_sum": 186.997,
+    "usage": {
+      "input_tokens": 49348,
+      "cached_input_tokens": 8960,
+      "output_tokens": 7500,
+      "reasoning_output_tokens": 5248
+    }
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "id": "mvcc--gpt-6-astra--aigx",
+  "task": "mvcc",
+  "requested_model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "arm": "aigx",
+  "prompt_sha256": "87d588117a404efd0b432f924c18dd6d539b5989f96c0c16289df51ca3c185ce",
+  "prompt_utf8_bytes": 3562,
+  "context_utf8_bytes": 2668,
+  "context_sha256": "1613711124afe2c5cec611fb992b595d1ec100f06ca49e4a81f3a51e9c216384",
+  "attribution_source": "CLI launch configuration; resolved provider snapshot unavailable",
+  "grade": {
+    "passed": 181,
+    "total": 181,
+    "all_passed": true,
+    "failures": []
+  },
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 14846,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1020,
+    "reasoning_output_tokens": 236
+  },
+  "tool_items": [],
+  "solution_sha256": "b77ff155e4d52505a2eb6b9c01fcdaa8f28bad6f7cbc924fb8ddc7ff2f14264d",
+  "elapsed_seconds": 40.07
+}

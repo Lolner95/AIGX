@@ -16,4 +16,5 @@
   <rule id="ARCH-grammar-canonical">editors/textmate/aigx.tmLanguage.json is the canonical syntax grammar. All derivations must be updated when it changes: the VS Code copy (editors/vscode/syntaxes/), the TextMate bundle (editors/textmate/AIGX.tmbundle/Syntaxes/), the Sublime port (editors/sublime/aigx.sublime-syntax), and the Zed tree-sitter port (editors/tree-sitter-aigx).</rule>
   <rule id="ARCH-editor-zero-dep">The VS Code extension (editors/vscode) uses only the vscode API, Node built-ins, and its own ./lib — no npm runtime dependencies. lib/genome.js mirrors the reference validators.</rule>
   <rule id="ARCH-release-dry-run-safe">scripts/release.mjs `check` and `dry-run` must stay side-effect-free — never upload and never require credentials. Only the `publish` subcommand may upload.</rule>
+  <rule id="ARCH-benchmark-evidence">Benchmarks use standard libraries only and retain model selectors, effort, prompt/source hashes, failures and task outcomes. Compare equal requirements, label infrastructure failures separately, and never replace original failed runs with unreported retries.</rule>
 </aigx-architecture>

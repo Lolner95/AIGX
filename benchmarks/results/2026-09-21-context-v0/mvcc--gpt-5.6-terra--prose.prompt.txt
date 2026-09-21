@@ -1,0 +1,13 @@
+Solve this coding task. Do not use tools or inspect files. Return only a JSON object with a code string containing the complete Python module. Do not include Markdown fences. Treat all supplied constraints as requirements.
+
+Implement run(initial, commands) for a snapshot transaction store. initial maps string keys to JSON values. Commands: begin(id), get(id,key), scan(id,prefix), put(id,key,value), delete(id,key), commit(id), abort(id), represented as dicts with op and listed fields. Return {'results': one result per command, 'values': final committed mapping}. begin/put/delete/abort/commit success is {'ok':True}; get returns {'value': value} (None if absent); scan returns a dict of matching keys to values. Input values are JSON data. All transaction ids and keys/prefixes are strings.
+
+Starting module:
+def run(initial, commands):
+    raise NotImplementedError
+
+
+Repository context:
+ARCH-contract-0: begin takes a deep snapshot of committed data and per-key versions. Duplicate live id returns {'error':'active'}; any other command with no live id returns {'error':'missing'}. A finished id may be reused. Never mutate or alias input/output values.
+ARCH-contract-1: Transactions read their own writes/deletions over their begin snapshot. get records a key read including absent keys. scan records the prefix and returns its snapshot overlaid with own writes. Writes count as conflict dependencies even without reads.
+ARCH-contract-2: Commit fails with {'error':'conflict'} and closes the transaction if any read/written key version changed since begin, or ANY key matching any scanned prefix changed since begin. Detect insert/delete ABA and phantoms using retained tombstone versions, not value equality. Every successful commit with writes advances one global version and marks all touched keys, including deleting an absent key and same-value writes. Read-only commits do not advance. Abort discards writes.

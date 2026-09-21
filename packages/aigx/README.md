@@ -15,7 +15,7 @@ npx @aigx/cli <command>
 |---|---|
 | `aigx init [--minimal] [--force]` | Scaffold a `.aigx/` genome in the current directory. |
 | `aigx lint [--root DIR] [--json]` | Validate the genome(s); exits non-zero on errors (CI-ready). |
-| `aigx resolve <path> [--root DIR]` | Print the boundary for one file — role, forbid, gotcha, checks. O(1). |
+| `aigx resolve <path> [--root DIR]` | Print the boundary for one file — role, forbid, gotcha, checks. Bounded output; scans indexes. |
 | `aigx doctor [--root DIR]` | Environment + genome health check with actionable hints. |
 | `aigx format [--root DIR] [--check]` | Normalize whitespace in `.aigx` files (parity-safe). |
 | `aigx check-conformance [--root DIR]` | Report conformance level (G1–G4, then the recommended practices). |
@@ -64,3 +64,7 @@ Full normative spec: <https://github.com/Lolner95/AIGX/blob/main/standard/AIGX-1
 ## License
 
 MIT © Grégory Parisotto
+
+## Experimental context and evidence
+
+`aigx context`, `history`, `record`, `verify`, and `import-trace` provide scoped rules, decisions, code fingerprints, verification receipts, and model contribution history. See [the guide](../../docs/context-v0.md) for commands, optional Codex capture, budget semantics and coverage limits.

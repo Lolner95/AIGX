@@ -8,7 +8,7 @@
  */
 import { existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { findGenomeDirs, parseGenomeDir } from '@aigx/parser'
+import { findGenomeDirs, parseGenomeDir, safePath, applicableGenomes } from '@aigx/parser'
 
 const toPosix = p => p.replace(/\\/g, '/')
 const escapesRoot = p => /(^|\/)\.\.(\/|$)/.test(toPosix(p)) || p.startsWith('/') || /^[A-Za-z]:/.test(p)
@@ -59,9 +59,9 @@ export function lint(root, opts = {}) {
     for (const e of g.files) {
       nEntries++
       if (e.forbid) nForbid++
-      if (escapesRoot(e.path)) { errors.push(`[${rel}] <file path="${e.path}"> escapes the repository root`); continue }
+      try { safePath(root, e.path) } catch { errors.push(`[${rel}] <file path="${e.path}"> escapes the repository root`); continue }
       if (!existsSync(join(root, e.path))) errors.push(`[${rel}] file entry path does not exist: ${e.path}`)
-      for (const c of e.checks) if (!allRules.has(c)) errors.push(`[${rel}] <check> id '${c}' (in ${e.path}) does not resolve`)
+      for (const c of e.checks) if (!applicableGenomes(parsed.map(p => p.g), e.path).some(s => s.rules.some(r => r.id === c))) errors.push(`[${rel}] <check> id '${c}' (in ${e.path}) does not resolve`)
       if (seenPaths.has(e.path)) warnings.push(`duplicate <file> entry for ${e.path} (in ${rel} and ${seenPaths.get(e.path)})`)
       else seenPaths.set(e.path, rel)
     }
@@ -89,7 +89,7 @@ export function conformance(root, opts = {}) {
     const ids = g.rules.map(r => r.id)
     const g2 = ids.length > 0 && new Set(ids).size === ids.length
     const g3 = g.files.length > 0
-    const g4 = g.files.every(e => e.checks.every(c => allRules.has(c)))
+    const g4 = g.files.every(e => !escapesRoot(e.path) && e.checks.every(c => applicableGenomes(parsed, e.path).some(s => s.rules.some(r => r.id === c))))
     const conforms = g1 && g2 && g3 && g4
     const freshness = !!g.product?.freshness
     const nForbid = g.files.filter(e => e.forbid).length

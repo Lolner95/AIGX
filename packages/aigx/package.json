@@ -1,14 +1,15 @@
 {
   "name": "@aigx/cli",
   "version": "1.3.1",
-  "description": "The AIGX (AI Genome Exchange) CLI — init, lint, resolve, doctor, format, and conformance-check your codebase's AI-agent genome. Zero dependencies.",
+  "description": "The AIGX (AI Genome Exchange) CLI \u00e2\u20ac\u201d init, lint, resolve, doctor, format, and conformance-check your codebase's AI-agent genome. Zero dependencies.",
   "type": "module",
   "bin": {
     "aigx": "./bin/aigx.mjs"
   },
   "files": [
     "bin",
-    "README.md"
+    "README.md",
+    "lib"
   ],
   "engines": {
     "node": ">=18"
@@ -28,7 +29,7 @@
     "code-generation"
   ],
   "license": "MIT",
-  "author": "Grégory Parisotto <gregory@feex.it>",
+  "author": "Gr\u00c3\u00a9gory Parisotto <gregory@feex.it>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lolner95/AIGX.git",

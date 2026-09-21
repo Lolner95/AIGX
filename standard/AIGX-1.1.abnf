@@ -1,3 +1,5 @@
+; Hierarchical resolution is semantic (AIGX-1.1.md section 5.2), not encoded in this grammar.
+; Experimental context/evidence JSON records are outside this 1.1 surface syntax.
 ; AIGX — AI Genome Exchange
 ; Formal grammar for the AIGX surface syntax, version 1.1
 ;

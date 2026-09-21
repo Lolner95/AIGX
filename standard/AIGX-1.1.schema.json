@@ -1,4 +1,5 @@
 {
+  "$comment": "Scope resolution uses the nearest ancestor genome plus root, never sibling/intermediate packages. Context/evidence 0.1 is a separate extension.",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Lolner95/AIGX/standard/AIGX-1.1.schema.json",
   "title": "AIGX Genome — canonical JSON data model (v1.1)",

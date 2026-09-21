@@ -4,7 +4,7 @@
 A genome decoupled from source is only a liability if it can rot silently. aigx-lint makes that
 impossible: it checks the genome against the ACTUAL repository, so a moved/renamed file or a dangling
 rule reference fails the check (wire it into CI / a pre-commit hook). It also resolves a single file's
-boundary entry in O(1), so an agent never has to ingest a whole index - the answer to monorepo scale.
+boundary entry with bounded output (after scanning indexes), so an agent never has to ingest a whole index - the answer to monorepo scale.
 
 This is one of the two reference VALIDATORS for AIGX (the other is the `aigx` CLI / @aigx/lint in
 packages/). The two MUST report the same errors for the same genome (meta-genome rule ARCH-validator-parity);
@@ -45,7 +45,7 @@ GOTCHA_TEXT_RE = re.compile(r"<gotcha\b([^>]*)>(.*?)</gotcha>", re.DOTALL)
 ROLE_TEXT_RE = re.compile(r"<role>(.*?)</role>", re.DOTALL)
 PRI_ATTR_RE = re.compile(r'\bpri="([^"]+)"')
 COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
-SKIP_DIRS = {".git", "node_modules", "dist", "build", "__pycache__", ".venv", "venv"}
+SKIP_DIRS = {".git", "node_modules", "dist", "build", "__pycache__", ".venv", "venv", "target"}
 
 # Files in a genome dir that are NOT concern files (carry no <rule id>).
 NON_CONCERN = {"files.aigx", "protocol.aigx", "product.aigx"}
@@ -58,7 +58,34 @@ def to_posix(p):
 def escapes_root(p):
     """True if a file-entry path tries to escape the repository root (security S2)."""
     q = to_posix(p)
-    return bool(re.search(r"(^|/)\.\.(/|$)", q)) or q.startswith("/") or bool(re.match(r"^[A-Za-z]:", q))
+    return not q or bool(re.search(r"(^|/)\.\.(/|$)|[\x00-\x1f:]", q)) or q.startswith("/")
+
+
+def safe_path(root, p):
+    if not isinstance(p, str) or escapes_root(p):
+        raise ValueError("path escapes the repository root or is invalid")
+    target = "/".join(x for x in to_posix(p).split("/") if x and x != ".")
+    if not target:
+        raise ValueError("path must name a repository file")
+    base = os.path.realpath(root)
+    physical = os.path.realpath(os.path.join(root, target))
+    if os.path.commonpath([base, physical]) != base:
+        raise ValueError("path escapes the repository root")
+    return target
+
+
+def applicable_genomes(root, genomes, target):
+    candidates = []
+    for g in genomes:
+        scope = to_posix(os.path.relpath(os.path.dirname(g["dir"]), root))
+        if scope == "." or target.startswith(scope + "/"):
+            candidates.append(g)
+    candidates.sort(key=lambda g: len(g["dir"]), reverse=True)
+    result = candidates[:1]
+    for g in candidates:
+        if os.path.dirname(g["dir"]) == root and g not in result:
+            result.append(g)
+    return result
 
 
 def load_ignores(root, cli_excludes):
@@ -76,8 +103,11 @@ def load_ignores(root, cli_excludes):
 def find_aigx_dirs(root, ignores=()):
     out = []
     for dp, dn, _fn in os.walk(root):
-        dn[:] = [d for d in dn if d not in SKIP_DIRS]
+        dn[:] = [d for d in dn if d not in SKIP_DIRS and not os.path.islink(os.path.join(dp, d))
+                 and not any(to_posix(os.path.relpath(os.path.join(dp, d), root)) == ig or
+                             to_posix(os.path.relpath(os.path.join(dp, d), root)).startswith(ig + "/") for ig in ignores)]
         if os.path.basename(dp) == ".aigx":
+            dn[:] = []
             rel = to_posix(os.path.relpath(dp, root))
             if any(rel == ig or rel.startswith(ig + "/") for ig in ignores):
                 continue
@@ -172,6 +202,9 @@ def gather(root, ignores=()):
     genomes = []
     all_rules = set()
     for d in find_aigx_dirs(root, ignores):
+        for name in os.listdir(d):
+            if name.endswith(".aigx"):
+                safe_path(root, os.path.relpath(os.path.join(d, name), root))
         rules, dups = collect_rules(d)
         all_rules |= rules
         entries = parse_entries(os.path.join(d, "files.aigx"))
@@ -207,15 +240,18 @@ def cmd_validate(root, fmt="text", ignores=()):
             if e["has_forbid"]:
                 n_forbid += 1
             # S2: a path that escapes the repo root is rejected (and we skip its other checks)
-            if escapes_root(e["path"]):
+            try:
+                normalized = safe_path(root, e["path"])
+            except ValueError:
                 errors.append(f'[{rel}] <file path="{e["path"]}"> escapes the repository root')
                 continue
             # V3: the indexed file must still exist (catches renames/moves => no silent rot)
             if not os.path.exists(os.path.join(root, e["path"])):
                 errors.append(f"[{rel}] file entry path does not exist: {e['path']}")
             # V2: every <check> id must resolve to a real rule somewhere in the genome set
+            scoped_rules = set().union(*(s["rules"] for s in applicable_genomes(root, genomes, normalized)))
             for cid in e["checks"]:
-                if cid not in all_rules:
+                if cid not in scoped_rules:
                     errors.append(f"[{rel}] <check> id '{cid}' (in {e['path']}) does not resolve")
             # V5: duplicate path entries (warning)
             if e["path"] in seen_paths:
@@ -250,11 +286,18 @@ def cmd_validate(root, fmt="text", ignores=()):
 
 
 def cmd_resolve(root, target, fmt="text", ignores=()):
-    target = to_posix(target).lstrip("./")
+    try:
+        target = safe_path(root, target)
+    except ValueError as error:
+        if fmt == "json":
+            print(json.dumps({"found": False, "error": str(error), "path": target}))
+        else:
+            print(str(error), file=sys.stderr)
+        return 2
     genomes, _ = gather(root, ignores)
-    for g in genomes:
+    for g in applicable_genomes(root, genomes, target):
         for e in g["entries"]:
-            if to_posix(e["path"]) == target:
+            if not escapes_root(e["path"]) and safe_path(root, e["path"]) == target:
                 if fmt == "json":
                     payload = entry_payload(e)
                     payload["found"] = True
@@ -321,7 +364,7 @@ def main(argv=None):
     p.add_argument("--root", default=".", help="repository root (default: current directory)")
     p.add_argument("--exclude", action="append", default=[], metavar="DIR",
                    help="repo-relative dir to skip (repeatable); also reads .aigxignore")
-    p.add_argument("--resolve", metavar="PATH", help="print only the <file> entry for PATH (O(1) lookup)")
+    p.add_argument("--resolve", metavar="PATH", help="print only the <file> entry for PATH (bounded output; scans indexes)")
     p.add_argument("--stats", action="store_true", help="print a summary of the genome(s)")
     p.add_argument("--format", choices=("text", "json"), default="text", help="output format (default: text)")
     p.add_argument("--version", action="version", version=f"aigx-lint {__version__}")
@@ -331,7 +374,7 @@ def main(argv=None):
         print(f"aigx-lint: not a directory: {root}", file=sys.stderr)
         return 2
     ignores = load_ignores(root, args.exclude)
-    if args.resolve:
+    if args.resolve is not None:
         return cmd_resolve(root, args.resolve, args.format, ignores)
     if args.stats:
         return cmd_stats(root, args.format, ignores)

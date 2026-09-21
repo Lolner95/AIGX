@@ -250,7 +250,7 @@ Three integration patterns, in order of recommended adoption:
 3. **Editor extension** — planned VS Code extension (see [roadmap](roadmap.md)) handles this natively.
 
 The core primitive — `python tools/aigx-lint/aigx_lint.py --resolve src/foo.ts` — returns the single `<file>`
-entry in O(1). The agent addendum approach (§4) remains valid and simpler; JIT is for teams who confirm
+entry with bounded output (the current legacy implementation scans indexes). The agent addendum approach (§4) remains valid and simpler; JIT is for teams who confirm
 their agent skips reads under pressure.
 
 ---

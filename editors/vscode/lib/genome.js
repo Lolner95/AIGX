@@ -25,7 +25,45 @@ function blankComments(text) {
 
 function escapesRoot(p) {
   const q = toPosix(p)
-  return /(^|\/)\.\.(\/|$)/.test(q) || q.startsWith('/') || /^[A-Za-z]:/.test(q)
+  return !q || /(^|\/)\.\.(\/|$)|[\x00-\x1f:]/.test(q) || q.startsWith('/')
+}
+
+function safePath(root, p) {
+  if (escapesRoot(p)) throw new Error('path escapes the repository root')
+  const value = toPosix(p).split('/').filter(x => x && x !== '.').join('/')
+  if (!value) throw new Error('invalid path')
+  let ancestor = path.resolve(root, value)
+  while (!fs.existsSync(ancestor)) {
+    try { if (fs.lstatSync(ancestor).isSymbolicLink()) throw new Error('broken symlink path') } catch (e) { if (e.code !== 'ENOENT') throw e }
+    ancestor = path.dirname(ancestor)
+  }
+  const rel = path.relative(fs.realpathSync.native(root), fs.realpathSync.native(ancestor))
+  if (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel)) throw new Error('path escapes the repository root')
+  return value
+}
+
+function applicableDirs(root, target) {
+  const p = safePath(root, target)
+  const dirs = findGenomeDirs(root).filter(d => {
+    const scope = toPosix(path.relative(root, path.dirname(d)))
+    return !scope || p.startsWith(scope + '/')
+  }).sort((a, b) => b.length - a.length)
+  return [...new Set([dirs[0], dirs.find(d => path.dirname(d) === path.resolve(root))].filter(Boolean))]
+}
+
+function scopedRules(root, target) {
+  const defs = new Map(), ids = new Set(), dups = []
+  for (const dir of applicableDirs(root, target)) {
+    const rules = collectRules(dir, root)
+    for (const [id, def] of rules.defs) if (!defs.has(id)) defs.set(id, def)
+    for (const id of rules.ids) ids.add(id)
+    dups.push(...rules.dups)
+  }
+  return { defs, ids, dups }
+}
+
+function scopedRuleIds(root, target) {
+  return new Set(applicableDirs(root, target).flatMap(d => [...collectRules(d, root).ids]))
 }
 
 function isRuleId(s) {
@@ -126,13 +164,13 @@ function listConcernFiles(genomeDir) {
 }
 
 /** Map of ruleId -> {file, start, end} (first definition) plus a Set of all ids and a list of duplicates. */
-function collectRules(genomeDir) {
+function collectRules(genomeDir, repoRoot) {
   const defs = new Map()
   const ids = new Set()
   const dups = []
   for (const file of listConcernFiles(genomeDir)) {
     let text
-    try { text = fs.readFileSync(file, 'utf8') } catch { continue }
+    try { if (repoRoot) safePath(repoRoot, path.relative(repoRoot,file)); text = fs.readFileSync(file, 'utf8') } catch { continue }
     for (const d of parseRuleDefs(text)) {
       if (ids.has(d.id)) dups.push({ id: d.id, file, start: d.start, end: d.end })
       else { ids.add(d.id); defs.set(d.id, { file, start: d.start, end: d.end }) }
@@ -174,13 +212,13 @@ function readIgnores(root) {
 
 /** Resolve a repo-relative file path to its boundary entry across all genomes under root. */
 function resolveBoundary(root, relPath) {
-  const target = toPosix(relPath).replace(/^\.\//, '')
-  for (const dir of findGenomeDirs(root)) {
-    const filesPath = path.join(dir, 'files.aigx')
+  const target = safePath(root, relPath)
+  for (const dir of applicableDirs(root, target)) {
+    const filesPath = path.join(root, safePath(root, path.relative(root, path.join(dir, 'files.aigx'))))
     let text
     try { text = fs.readFileSync(filesPath, 'utf8') } catch { continue }
     for (const e of parseFileEntries(text)) {
-      if (toPosix(e.path) === target) return { genomeDir: dir, entry: e }
+      if (!escapesRoot(e.path) && safePath(root, e.path) === target) return { genomeDir: dir, entry: e }
     }
   }
   return null
@@ -208,19 +246,21 @@ function validateText(kind, text, ctx) {
     const repoRoot = ctx.repoRoot
     const seenPaths = new Map()
     for (const e of parseFileEntries(text)) {
-      if (escapesRoot(e.path)) {
+      let invalid = escapesRoot(e.path)
+      try { if (repoRoot) safePath(repoRoot, e.path) } catch { invalid = true }
+      if (invalid) {
         issues.push({ severity: 'error', start: e.pathStart, end: e.pathEnd,
           message: `path escapes the repository root (forbidden)` })
       } else if (repoRoot) {
         try {
           fs.statSync(path.join(repoRoot, e.path))
         } catch {
-          issues.push({ severity: 'warning', start: e.pathStart, end: e.pathEnd,
+          issues.push({ severity: 'error', start: e.pathStart, end: e.pathEnd,
             message: `file entry path does not exist: ${e.path} (stale/renamed entry)` })
         }
       }
       for (const c of e.checks) {
-        if (!ids.has(c.id)) {
+        if (!(repoRoot && !invalid ? scopedRuleIds(repoRoot, e.path) : ids).has(c.id)) {
           issues.push({ severity: 'error', start: c.start, end: c.end,
             message: `<check> id '${c.id}' does not resolve to any <rule id>` })
         }
@@ -242,7 +282,7 @@ function normalize(text, collapseBlanks = true) {
 }
 
 module.exports = {
-  RULE_ID_RE, toPosix, tidy, blankComments, escapesRoot, isRuleId,
+  safePath, applicableDirs, scopedRuleIds, scopedRules, RULE_ID_RE, toPosix, tidy, blankComments, escapesRoot, isRuleId,
   parseRuleDefs, parseFileEntries, genomeDirFor, listConcernFiles,
   collectRules, findRuleDefinition, findGenomeDirs, resolveBoundary,
   validateText, normalize

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { buildContext, recordContext, importAgentTrace, verifyContext } from '../lib/context.mjs'
+import { safePath, applicableGenomes } from '../lib/index.mjs'
 /**
  * aigx — the AIGX (AI Genome Exchange) command-line tool.
  *
@@ -9,7 +11,7 @@
  * Commands:
  *   aigx init [--minimal] [--force]   scaffold a .aigx/ genome
  *   aigx lint [--root DIR] [--json]   validate the genome(s); non-zero exit on errors
- *   aigx resolve <path> [--root DIR]  print the boundary for one file (O(1) lookup)
+ *   aigx resolve <path> [--root DIR]  print the boundary for one file (bounded output; scans indexes)
  *   aigx doctor [--root DIR]          environment + genome health check
  *   aigx format [--root DIR] [--check] normalize whitespace in .aigx files (parity-safe)
  *   aigx check-conformance [--root DIR]  report conformance level (G1–G4, then §10.2)
@@ -60,7 +62,7 @@ const ROLE_TEXT_RE = /<role>([\s\S]*?)<\/role>/
 const PRI_ATTR_RE = /\bpri="([^"]+)"/
 const COMMENT_RE = /<!--[\s\S]*?-->/g
 const ROOT_EL_RE = /<(aigx-[A-Za-z0-9_-]+)\b/
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'build', '__pycache__', '.venv', 'venv'])
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'build', '__pycache__', '.venv', 'venv', 'target'])
 const KNOWN_ROOTS = new Set(['aigx-protocol', 'aigx-product', 'aigx-files', 'aigx-domain', 'aigx-agent'])
 
 const toPosix = p => p.replace(/\\/g, '/')
@@ -86,7 +88,7 @@ function findAigxDirs(root, ignores = []) {
   const walk = d => {
     let ents
     try { ents = readdirSync(d, { withFileTypes: true }) } catch { return }
-    if (basename(d) === '.aigx') out.push(d)
+    if (basename(d) === '.aigx') { out.push(d); return }
     for (const e of ents) {
       if (!e.isDirectory() || SKIP_DIRS.has(e.name)) continue
       const rel = toPosix(relative(root, join(d, e.name)))
@@ -157,6 +159,7 @@ function gather(root, ignores = []) {
   const genomes = []
   const allRules = new Set()
   for (const d of findAigxDirs(root, ignores)) {
+    for (const name of readdirSync(d)) if (name.endsWith('.aigx')) safePath(root, relative(root, join(d, name)))
     const { ids, dups, concernOf } = collectRules(d)
     ids.forEach(i => allRules.add(i))
     genomes.push({ dir: d, rules: ids, dups, concernOf, entries: parseEntries(join(d, 'files.aigx')) })
@@ -165,6 +168,10 @@ function gather(root, ignores = []) {
 }
 
 const escapesRoot = p => /(^|\/)\.\.(\/|$)/.test(toPosix(p)) || p.startsWith('/') || /^[A-Za-z]:/.test(p)
+
+function scoped(root, genomes, target) {
+  return applicableGenomes(genomes.map(g => ({ dir: toPosix(relative(root, g.dir)), original: g })), target).map(g => g.original)
+}
 
 // ── command: lint ────────────────────────────────────────────────────────────
 function cmdLint(root, json, ignores) {
@@ -191,14 +198,15 @@ function cmdLint(root, json, ignores) {
     for (const e of g.entries) {
       nEntries++
       if (e.hasForbid) nForbid++
-      if (escapesRoot(e.path)) {
+      let normalized
+      try { normalized = safePath(root, e.path) } catch {
         errors.push(`[${rel}] <file path="${e.path}"> escapes the repository root (forbidden, security S2)`)
         continue
       }
       if (!existsSync(join(root, e.path)))
         errors.push(`[${rel}] file entry path does not exist: ${e.path} (stale/renamed entry)`)
       for (const cid of e.checks)
-        if (!allRules.has(cid))
+        if (!scoped(root, genomes, normalized).some(s => s.rules.has(cid)))
           errors.push(`[${rel}] <check> id '${cid}' (in ${e.path}) does not resolve to any <rule id>`)
       if (seenPaths.has(e.path))
         warnings.push(`duplicate <file> entry for ${e.path} (in ${rel} and ${seenPaths.get(e.path)})`)
@@ -235,11 +243,12 @@ function cmdLint(root, json, ignores) {
 
 // ── command: resolve ───────────────────────────────────────────────────────
 function cmdResolve(root, target, json, ignores) {
-  const t = toPosix(target).replace(/^\.\//, '')
+  let t
+  try { t = safePath(root, target) } catch (e) { console.error(e.message); return 2 }
   const { genomes } = gather(root, ignores)
-  for (const g of genomes) {
+  for (const g of scoped(root, genomes, t)) {
     for (const e of g.entries) {
-      if (toPosix(e.path) === t) {
+      if (!escapesRoot(e.path) && safePath(root, e.path) === t) {
         if (json) { console.log(JSON.stringify({ found: true, ...e }, null, 2)); return 0 }
         const rel = toPosix(relative(root, g.dir)) || '.aigx'
         console.log(`${bold('Applicable genome:')} ${rel}`)
@@ -431,7 +440,7 @@ function cmdConformance(root, ignores) {
     const g1 = existsSync(join(g.dir, 'protocol.aigx'))
     const g2 = g.rules.size > 0 && g.dups.length === 0
     const g3 = g.entries.length > 0
-    const g4 = g.entries.every(e => e.checks.every(c => allRules.has(c)))
+    const g4 = g.entries.every(e => !escapesRoot(e.path) && e.checks.every(c => scoped(root, genomes, e.path).some(s => s.rules.has(c))))
     const conforms = g1 && g2 && g3 && g4
     // Level 2 (recommended) checks
     const hasFreshness = existsSync(join(g.dir, 'product.aigx')) && /<freshness>/.test(read(join(g.dir, 'product.aigx')))
@@ -466,10 +475,16 @@ function help() {
   ${bold('Commands')}
     ${cyan('init')} [--minimal] [--yes] [--cursor…]  scaffold a .aigx/ genome + agent integrations (interactive)
     ${cyan('lint')} [--root DIR] [--json]      validate genome(s); non-zero exit on errors
-    ${cyan('resolve')} <path> [--root DIR]     print the boundary for one file (O(1) lookup)
+    ${cyan('resolve')} <path> [--root DIR]     print the boundary for one file (bounded output; scans indexes)
     ${cyan('doctor')} [--root DIR]             environment + genome health check
     ${cyan('format')} [--root DIR] [--check]   normalize whitespace in .aigx files (parity-safe)
     ${cyan('check-conformance')} [--root DIR]  report conformance level (G1–G4, then §10.2)
+
+  context <paths...> --task TEXT --budget-tokens N --json
+    history <paths...> --budget-tokens N --json
+    record --input record.json [--capture-anchors]
+    verify <paths...> [--summary TEXT] -- <command> [args...]
+    import-trace --input trace.json
 
   ${bold('Global')}
     --root DIR        repository root (default: current directory)
@@ -497,7 +512,10 @@ function getAllFlagValues(args, name) {
   return out
 }
 async function main() {
-  const args = argv.slice(2)
+  const rawArgs = argv.slice(2)
+  const commandSeparator = rawArgs[0] === 'verify' ? rawArgs.indexOf('--') : -1
+  const commandArgv = commandSeparator >= 0 ? rawArgs.slice(commandSeparator + 1) : []
+  const args = commandSeparator >= 0 ? rawArgs.slice(0, commandSeparator) : rawArgs
   if (args.includes('--version') || args.includes('-v')) { console.log(VERSION); return 0 }
   const cmd = args[0]
   if (!cmd || cmd === '--help' || cmd === '-h' || cmd === 'help') { help(); return cmd ? 0 : 1 }
@@ -508,6 +526,43 @@ async function main() {
   const ignores = loadIgnores(root, getAllFlagValues(args, '--exclude'))
 
   switch (cmd) {
+    case 'context':
+    case 'history': {
+      const valueFlags = new Set(['--root', '--task', '--budget-tokens', '--exclude'])
+      const targets = []
+      for (let i = 1; i < args.length; i++) {
+        if (valueFlags.has(args[i])) { i++; continue }
+        if (!args[i].startsWith('--')) targets.push(args[i])
+        else if (!['--json', '--history'].includes(args[i])) throw new Error('unknown option: ' + args[i])
+      }
+      const packet = buildContext(root, targets, { task: getFlagValue(args, '--task') || '',
+        budgetTokens: Number(getFlagValue(args, '--budget-tokens') || 3000), includeHistory: cmd === 'history' || args.includes('--history'), excludes: getAllFlagValues(args, '--exclude') })
+      console.log(JSON.stringify(packet))
+      return packet.status === 'complete' ? 0 : 1
+    }
+    case 'verify': {
+      if (commandSeparator < 0) throw new Error('verify requires -- followed by explicit command argv')
+      const prefix = args.slice(1), paths = []
+      for (let i = 0; i < prefix.length; i++) {
+        if (['--root', '--id', '--summary'].includes(prefix[i])) { i++; continue }
+        if (prefix[i].startsWith('--')) throw new Error('unknown verification option')
+        paths.push(prefix[i])
+      }
+      const result = verifyContext(root, paths, commandArgv, { id: getFlagValue(prefix, '--id'), summary: getFlagValue(prefix, '--summary') })
+      console.log(JSON.stringify(result)); return result.outcome === 'passed' ? 0 : 1
+    }
+    case 'record': {
+      const input = getFlagValue(args, '--input')
+      if (!input) throw new Error('record requires --input JSON_FILE')
+      console.log(JSON.stringify(recordContext(root, JSON.parse(read(input)), { captureAnchors: args.includes('--capture-anchors') })))
+      return 0
+    }
+    case 'import-trace': {
+      const input = getFlagValue(args, '--input')
+      if (!input) throw new Error('import-trace requires --input JSON_FILE')
+      console.log(JSON.stringify(importAgentTrace(root, JSON.parse(read(input)))))
+      return 0
+    }
     case 'init': return await cmdInit(resolve('.'), args)
     case 'lint': return cmdLint(root, json, ignores)
     case 'resolve': {

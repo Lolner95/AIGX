@@ -1,6 +1,6 @@
 <aigx-files>
   <file path="SPEC.md" domain="spec">
-    <role>Normative AIGX v1.1 specification — the single source of truth for the format</role>
+    <role>Informal AIGX specification companion; standard/AIGX-1.1.md governs conformance</role>
     <forbid pri="CRIT">NEVER remove or renumber existing section anchors (§2, §3, etc.) — external links and the toolchain depend on them</forbid>
     <gotcha>Changes to §2 (rule ids) or §4 (agent addendum) cascade to all examples, templates, and integrations — update them in the same change-set or the repo is internally inconsistent</gotcha>
     <check>ARCH-spec-is-normative ARCH-no-version-in-headers</check>
@@ -28,9 +28,9 @@
   </file>
 
   <file path="tools/aigx-mcp/aigx_mcp.py" domain="tooling">
-    <role>Zero-dependency MCP stdio bridge exposing aigx_resolve for JIT boundary hydration</role>
-    <forbid pri="CRIT">NEVER add external dependencies or agent-specific behavior - keep this a portable stdio MCP bridge over aigx-lint --resolve</forbid>
-    <gotcha>MCP responses must return structured JSON from aigx-lint --format json; do not make clients scrape XML text from the tool result</gotcha>
+    <role>MCP stdio bridge exposing aigx_resolve and aigx_context for boundary and evidence hydration</role>
+    <forbid pri="CRIT">NEVER add external dependencies or agent-specific behavior - keep this a portable read-only stdio MCP bridge</forbid>
+    <gotcha>MCP responses must return serialized JSON from the resolver/context engine; do not make clients scrape XML text from the tool result</gotcha>
     <check>ARCH-tools-zero-dep</check>
   </file>
 
@@ -128,5 +128,45 @@
     <role>Cursor MDC rule — copy to .cursor/rules/aigx.mdc in any project using AIGX; also scaffolded by create-aigx</role>
     <gotcha>Must match template/integrations/cursor-aigx.mdc exactly — they are the same file in two homes</gotcha>
     <check>ARCH-integrations-match-template</check>
+  </file>
+  <file path="packages/parser/context.mjs" domain="tooling">
+    <role>Experimental scoped context compiler and immutable evidence API</role>
+    <check>ARCH-packages-zero-ext-dep</check>
+  </file>
+  <file path="packages/aigx/lib/index.mjs" domain="tooling">
+    <role>Generated parser copy; edit packages/parser/index.mjs then run core:sync</role>
+    <check>ARCH-cli-self-contained</check>
+  </file>
+  <file path="packages/aigx/lib/context.mjs" domain="tooling">
+    <role>Generated context copy; edit packages/parser/context.mjs then run core:sync</role>
+    <check>ARCH-cli-self-contained</check>
+  </file>
+  <file path="scripts/sync-core.mjs" domain="tooling">
+    <role>Copies canonical stdlib parser/context into the self-contained CLI package</role>
+    <check>ARCH-cli-self-contained</check>
+  </file>
+  <file path="tests/core.test.mjs" domain="tooling">
+    <role>Cross-runtime scope, freshness, MCP, staging and provenance regressions</role>
+    <check>ARCH-validator-parity</check>
+  </file>
+  <file path="tools/aigx-codex/capture.mjs" domain="tooling">
+    <role>Optional observer for Codex pre/post apply_patch events; limited attribution coverage</role>
+    <check>ARCH-packages-zero-ext-dep</check>
+  </file>
+  <file path="benchmarks/context_v0/cases.py" domain="tooling">
+    <role>Frozen benchmark contracts and independent deterministic oracles</role>
+    <check>ARCH-tools-zero-dep</check>
+  </file>
+  <file path="benchmarks/context_v0/grade.py" domain="tooling">
+    <role>Isolated evaluation of candidate module behavior</role>
+    <check>ARCH-tools-zero-dep</check>
+  </file>
+  <file path="benchmarks/context_v0/run.py" domain="tooling">
+    <role>Paired model benchmark launcher and reproducible results</role>
+    <check>ARCH-tools-zero-dep</check>
+  </file>
+  <file path="tests/test_benchmark_oracles.py" domain="tooling">
+    <role>Analytical benchmark oracle regression checks</role>
+    <check>ARCH-tools-zero-dep</check>
   </file>
 </aigx-files>

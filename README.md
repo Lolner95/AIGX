@@ -141,7 +141,7 @@ Same six commands whether you installed via npm, pip, or cargo:
 ```bash
 aigx init                 # scaffold a .aigx/ genome (also interactive)
 aigx lint                 # validate: required files, resolving checks, no stale paths, no dup ids
-aigx resolve <path>       # O(1) — print one file's boundary (role · forbid · gotcha · checks)
+aigx resolve <path>       # bounded output — print one file's boundary (role · forbid · gotcha · checks)
 aigx doctor               # environment + genome health check
 aigx format [--check]     # parity-safe whitespace normalization
 aigx check-conformance    # report your genome's conformance level (G1–G4 + recommended)
@@ -372,3 +372,7 @@ Reference **tools**: [MIT](LICENSE). Specification **text**: [CC-BY-4.0](standar
 permissive tools, so AIGX can be adopted and reimplemented by anyone, for anything.
 
 <p align="center"><sub>Built from a research-grade benchmark. The genome of your codebase, for the age of AI agents. 🧬</sub></p>
+
+## Experimental context and evidence
+
+`aigx context`, `history`, `record`, `verify`, and `import-trace` provide scoped rules, decisions, code fingerprints, verification receipts, and model contribution history. See [the guide](docs/context-v0.md) for commands, optional Codex capture, budget semantics and coverage limits.

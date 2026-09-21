@@ -5,10 +5,26 @@ on:
     paths:
       - '**/*.aigx'
       - 'tools/aigx-lint/**'
+      - 'packages/**'
+      - 'crates/**'
+      - 'editors/vscode/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'scripts/sync-core.mjs'
+      - 'benchmarks/context_v0/**'
+      - '.github/workflows/validate-genome.yml'
   pull_request:
     paths:
       - '**/*.aigx'
       - 'tools/aigx-lint/**'
+      - 'packages/**'
+      - 'crates/**'
+      - 'editors/vscode/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'scripts/sync-core.mjs'
+      - 'benchmarks/context_v0/**'
+      - '.github/workflows/validate-genome.yml'
 
 jobs:
   validate:
@@ -20,6 +36,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build stdlib Rust validator
+        run: cargo build --locked --manifest-path crates/aigx/Cargo.toml
+
+      - name: Regression tests and three-runtime conformance
+        run: |
+          npm install --ignore-scripts --package-lock=false --offline
+          npm test
+
+      - name: Validate repository genome
+        run: python tools/aigx-lint/aigx_lint.py --root .
 
       - name: Show aigx-lint version
         run: python tools/aigx-lint/aigx_lint.py --version

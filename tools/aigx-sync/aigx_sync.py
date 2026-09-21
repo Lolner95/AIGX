@@ -35,20 +35,19 @@ SKIP_DIRS = {".git", "node_modules", "dist", "build", "__pycache__", ".venv", "v
 
 def git_staged_renames(root):
     """Return list of (old_path, new_path) from staged renames. Paths are POSIX-slash."""
-    try:
-        out = subprocess.check_output(
-            ["git", "diff", "--staged", "--name-status", "--diff-filter=R"],
-            cwd=root, text=True, stderr=subprocess.DEVNULL
-        )
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return []
+    raw = subprocess.check_output(
+        ["git", "diff", "--staged", "--name-status", "--diff-filter=R", "-z"], cwd=root
+    ).decode("utf-8")
+    fields = raw.rstrip("\0").split("\0") if raw else []
     renames = []
-    for line in out.splitlines():
-        parts = line.split("\t")
-        if len(parts) == 3 and parts[0].startswith("R"):
-            old, new = parts[1].replace("\\", "/"), parts[2].replace("\\", "/")
-            renames.append((old, new))
+    i = 0
+    while i < len(fields):
+        if fields[i].startswith("R") and i + 2 < len(fields):
+            renames.append((fields[i + 1], fields[i + 2])); i += 3
+        else:
+            i += 1
     return renames
+
 
 
 def git_stage(root, path):
@@ -61,10 +60,20 @@ def git_stage(root, path):
 def find_files_aigx(root):
     """Find all files.aigx under root, skipping noise dirs."""
     found = []
+    ignores = []
+    ignore_file = os.path.join(root, ".aigxignore")
+    if os.path.exists(ignore_file):
+        with open(ignore_file, encoding="utf-8") as f:
+            ignores = [l.split("#")[0].strip().rstrip("/") for l in f if l.split("#")[0].strip()]
     for dp, dn, fns in os.walk(root):
-        dn[:] = [d for d in dn if d not in SKIP_DIRS]
-        if "files.aigx" in fns:
-            found.append(os.path.join(dp, "files.aigx"))
+        dn[:] = [d for d in dn if d not in SKIP_DIRS and not os.path.islink(os.path.join(dp, d))
+                 and not any(os.path.relpath(os.path.join(dp, d), root).replace("\\", "/") == ig or
+                             os.path.relpath(os.path.join(dp, d), root).replace("\\", "/").startswith(ig + "/") for ig in ignores)]
+        if os.path.basename(dp) == ".aigx" and "files.aigx" in fns:
+            candidate = os.path.join(dp, "files.aigx")
+            if os.path.commonpath([os.path.realpath(root), os.path.realpath(candidate)]) != os.path.realpath(root):
+                raise ValueError("metadata path escapes the repository root")
+            found.append(candidate)
     return found
 
 
@@ -107,7 +116,11 @@ def main(argv=None):
     args = p.parse_args(argv)
 
     root = os.path.abspath(args.root)
-    renames = git_staged_renames(root)
+    try:
+        renames = git_staged_renames(root)
+    except (OSError, subprocess.CalledProcessError) as error:
+        print("aigx-sync: cannot read staged renames: " + str(error), file=sys.stderr)
+        return 1
 
     if not renames:
         if args.verbose:
@@ -120,16 +133,24 @@ def main(argv=None):
             print(f"  {old} → {new}")
 
     all_files_aigx = find_files_aigx(root)
-    patched_any = False
+    # Preflight all candidates before writing any file. Never stage unrelated worktree edits.
+    for fa in all_files_aigx:
+        if patch_files_aigx(fa, renames, dry_run=True, verbose=False) and not args.dry_run:
+            rel = os.path.relpath(fa, root)
+            result = subprocess.run(["git", "diff", "--quiet", "--", rel], cwd=root)
+            if result.returncode != 0:
+                print("aigx-sync: refusing to stage unrelated unstaged changes in " + rel, file=sys.stderr)
+                return 1
+    patched_count = 0
 
     for fa in all_files_aigx:
         changed = patch_files_aigx(fa, renames, dry_run=args.dry_run, verbose=args.verbose)
         if changed and not args.dry_run:
             git_stage(root, fa)
-            patched_any = True
+            patched_count += 1
 
-    if patched_any:
-        print(f"aigx-sync: patched and staged {sum(1 for fa in all_files_aigx if True)} files.aigx file(s)")
+    if patched_count:
+        print(f"aigx-sync: patched and staged {patched_count} files.aigx file(s)")
     elif args.verbose:
         print("aigx-sync: no files.aigx entries matched the renames")
 

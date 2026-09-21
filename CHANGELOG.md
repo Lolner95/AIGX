@@ -5,6 +5,21 @@ All notable changes to the AIGX specification and repository are documented here
 
 ## [Unreleased]
 
+### Added
+
+- Experimental context/evidence 0.1: scoped expanded-rule packets, byte-budget accounting, content fingerprints, freshness, immutable decisions/contributions, explicit verification receipts, and Agent Trace import.
+- Optional Codex apply_patch provenance observer; unknown reasoning effort remains unknown.
+- Paired Astra/Terra/Luna coding benchmark harness with deterministic behavioral oracles and auditable usage/results.
+
+### Fixed
+
+- MCP stdio now uses newline JSON-RPC, validates requests and supports context hydration.
+- Nearest-package/root rule resolution across Python, Node, Rust and editor diagnostics; sibling leakage and path/symlink escapes are rejected.
+- Rename sync uses NUL-delimited Git paths and refuses to stage unrelated unstaged index edits.
+- Domain-card parser output, stale metadata authority/roadmap claims, and misleading constant-runtime descriptions.
+- CI regression/conformance coverage and checked stdlib core copies packaged with the standalone CLI.
+
+
 ### Planned
 - Language Server (LSP) — the same editor intelligence in any LSP-capable editor
 - Monorepo-scale benchmark (5k+ files) — specification is in place, measurement is future work

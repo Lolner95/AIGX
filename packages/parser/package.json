@@ -5,11 +5,13 @@
   "type": "module",
   "main": "./index.mjs",
   "exports": {
-    ".": "./index.mjs"
+    ".": "./index.mjs",
+    "./context": "./context.mjs"
   },
   "files": [
     "index.mjs",
-    "README.md"
+    "README.md",
+    "context.mjs"
   ],
   "engines": {
     "node": ">=18"
@@ -23,7 +25,7 @@
     "genome"
   ],
   "license": "MIT",
-  "author": "Grégory Parisotto <gregory@feex.it>",
+  "author": "Gr\u00c3\u00a9gory Parisotto <gregory@feex.it>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lolner95/AIGX.git",

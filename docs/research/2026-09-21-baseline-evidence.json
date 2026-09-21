@@ -1,0 +1,142 @@
+{
+  "commit": "cdfb693af9ac1586bab27a54d5eb7c01e6138747",
+  "date": "2026-09-21",
+  "probes": {
+    "root_lint": {
+      "exit_code": 0,
+      "stdout": "{\n  \"errors\": [],\n  \"file_entries\": 20,\n  \"genomes\": 1,\n  \"ok\": true,\n  \"rules\": 24,\n  \"status\": \"ok\",\n  \"warnings\": [\n    \"<forbid> density is 55% of entries \\u2014 scarcity preserves salience\"\n  ]\n}",
+      "stderr": "",
+      "json": {
+        "errors": [],
+        "file_entries": 20,
+        "genomes": 1,
+        "ok": true,
+        "rules": 24,
+        "status": "ok",
+        "warnings": [
+          "<forbid> density is 55% of entries \u2014 scarcity preserves salience"
+        ]
+      }
+    },
+    "python_parent_path_alias": {
+      "exit_code": 0,
+      "stdout": "{\n  \"block\": \"<file path=\\\"SPEC.md\\\" domain=\\\"spec\\\">\\n    <role>Normative AIGX v1.1 specification \\u2014 the single source of truth for the format</role>\\n    <forbid pri=\\\"CRIT\\\">NEVER remove or renumber existing section anchors (\\u00a72, \\u00a73, etc.) \\u2014 external links and the toolchain depend on them</forbid>\\n    <gotcha>Changes to \\u00a72 (rule ids) or \\u00a74 (agent addendum) cascade to all examples, templates, and integrations \\u2014 update them in the same change-set or the repo is internally inconsistent</gotcha>\\n    <check>ARCH-spec-is-normative ARCH-no-version-in-headers</check>\\n  </file>\",\n  \"checks\": [\n    \"ARCH-spec-is-normative\",\n    \"ARCH-no-version-in-headers\"\n  ],\n  \"domain\": \"spec\",\n  \"forbid\": {\n    \"priority\": \"CRIT\",\n    \"text\": \"NEVER remove or renumber existing section anchors (\\u00a72, \\u00a73, etc.) \\u2014 external links and the toolchain depend on them\"\n  },\n  \"found\": true,\n  \"gotcha\": {\n    \"priority\": null,\n    \"text\": \"Changes to \\u00a72 (rule ids) or \\u00a74 (agent addendum) cascade to all examples, templates, and integrations \\u2014 update them in the same change-set or the repo is internally inconsistent\"\n  },\n  \"path\": \"SPEC.md\",\n  \"role\": \"Normative AIGX v1.1 specification \\u2014 the single source of truth for the format\"\n}",
+      "stderr": "",
+      "json": {
+        "block": "<file path=\"SPEC.md\" domain=\"spec\">\n    <role>Normative AIGX v1.1 specification \u2014 the single source of truth for the format</role>\n    <forbid pri=\"CRIT\">NEVER remove or renumber existing section anchors (\u00a72, \u00a73, etc.) \u2014 external links and the toolchain depend on them</forbid>\n    <gotcha>Changes to \u00a72 (rule ids) or \u00a74 (agent addendum) cascade to all examples, templates, and integrations \u2014 update them in the same change-set or the repo is internally inconsistent</gotcha>\n    <check>ARCH-spec-is-normative ARCH-no-version-in-headers</check>\n  </file>",
+        "checks": [
+          "ARCH-spec-is-normative",
+          "ARCH-no-version-in-headers"
+        ],
+        "domain": "spec",
+        "forbid": {
+          "priority": "CRIT",
+          "text": "NEVER remove or renumber existing section anchors (\u00a72, \u00a73, etc.) \u2014 external links and the toolchain depend on them"
+        },
+        "found": true,
+        "gotcha": {
+          "priority": null,
+          "text": "Changes to \u00a72 (rule ids) or \u00a74 (agent addendum) cascade to all examples, templates, and integrations \u2014 update them in the same change-set or the repo is internally inconsistent"
+        },
+        "path": "SPEC.md",
+        "role": "Normative AIGX v1.1 specification \u2014 the single source of truth for the format"
+      }
+    },
+    "mcp_newline_initialize": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "sibling_rule_scope": {
+      "expected": "fail: B-only is outside applicable genomes",
+      "python": {
+        "exit_code": 0,
+        "stdout": "{\n  \"errors\": [],\n  \"file_entries\": 3,\n  \"genomes\": 3,\n  \"ok\": true,\n  \"rules\": 3,\n  \"status\": \"ok\",\n  \"warnings\": []\n}",
+        "stderr": "",
+        "json": {
+          "errors": [],
+          "file_entries": 3,
+          "genomes": 3,
+          "ok": true,
+          "rules": 3,
+          "status": "ok",
+          "warnings": []
+        }
+      },
+      "node": {
+        "exit_code": 0,
+        "stdout": "{\n  \"ok\": true,\n  \"status\": \"ok\",\n  \"genomes\": 3,\n  \"rules\": 3,\n  \"fileEntries\": 3,\n  \"forbidPercent\": 0,\n  \"errors\": [],\n  \"warnings\": []\n}",
+        "stderr": "",
+        "json": {
+          "ok": true,
+          "status": "ok",
+          "genomes": 3,
+          "rules": 3,
+          "fileEntries": 3,
+          "forbidPercent": 0,
+          "errors": [],
+          "warnings": []
+        }
+      }
+    },
+    "nearest_genome_resolution": {
+      "expected": "nearest package a boundary plus root rules",
+      "python": {
+        "exit_code": 0,
+        "stdout": "{\n  \"block\": \"<file path=\\\"packages/a/src/a.ts\\\"><role>root fallback</role><check>ROOT-rule</check></file>\",\n  \"checks\": [\n    \"ROOT-rule\"\n  ],\n  \"domain\": null,\n  \"forbid\": null,\n  \"found\": true,\n  \"gotcha\": null,\n  \"path\": \"packages/a/src/a.ts\",\n  \"role\": \"root fallback\"\n}",
+        "stderr": "",
+        "json": {
+          "block": "<file path=\"packages/a/src/a.ts\"><role>root fallback</role><check>ROOT-rule</check></file>",
+          "checks": [
+            "ROOT-rule"
+          ],
+          "domain": null,
+          "forbid": null,
+          "found": true,
+          "gotcha": null,
+          "path": "packages/a/src/a.ts",
+          "role": "root fallback"
+        }
+      },
+      "node": {
+        "exit_code": 0,
+        "stdout": "{\n  \"found\": true,\n  \"path\": \"packages/a/src/a.ts\",\n  \"domain\": null,\n  \"role\": \"root fallback\",\n  \"forbid\": null,\n  \"gotcha\": null,\n  \"checks\": [\n    \"ROOT-rule\"\n  ],\n  \"hasForbid\": false,\n  \"block\": \"<file path=\\\"packages/a/src/a.ts\\\"><role>root fallback</role><check>ROOT-rule</check></file>\"\n}",
+        "stderr": "",
+        "json": {
+          "found": true,
+          "path": "packages/a/src/a.ts",
+          "domain": null,
+          "role": "root fallback",
+          "forbid": null,
+          "gotcha": null,
+          "checks": [
+            "ROOT-rule"
+          ],
+          "hasForbid": false,
+          "block": "<file path=\"packages/a/src/a.ts\"><role>root fallback</role><check>ROOT-rule</check></file>"
+        }
+      }
+    }
+  },
+  "checks": {
+    "conformance": {
+      "exit_code": 0,
+      "stdout": "AIGX conformance suite - validators: python, node, rust\n\n  fixture                                      python    node     rust    verdict\n  ---------------------------------------------------------------------------------\n  tests/conformance/valid/clean                 pass     pass     pass    OK\n  examples/minimal                              pass     pass     pass    OK\n  examples/sourcing-app                         pass     pass     pass    OK\n  tests/conformance/invalid/missing-protocol    fail     fail     fail    OK\n  tests/conformance/invalid/dangling-check      fail     fail     fail    OK\n  tests/conformance/invalid/stale-path          fail     fail     fail    OK\n  tests/conformance/invalid/dup-rule-id         fail     fail     fail    OK\n  tests/conformance/invalid/path-escape         fail     fail     fail    OK\n\nconformance: PASS - 8 fixtures, 3 validators in agreement",
+      "stderr": ""
+    },
+    "export_unit_tests": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_array_of_objects_does_not_join_to_object_object (test_aigx_export.AigxExportTests.test_array_of_objects_does_not_join_to_object_object) ... ok\ntest_atomic_write_readback_checksum (test_aigx_export.AigxExportTests.test_atomic_write_readback_checksum) ... ok\ntest_awaitable_block_fails (test_aigx_export.AigxExportTests.test_awaitable_block_fails) ... ok\ntest_cli_writes_deterministic_export (test_aigx_export.AigxExportTests.test_cli_writes_deterministic_export) ... ok\ntest_corrupted_fixture_is_blocked (test_aigx_export.AigxExportTests.test_corrupted_fixture_is_blocked) ... ok\ntest_markdown_code_fences_close (test_aigx_export.AigxExportTests.test_markdown_code_fences_close) ... ok\ntest_object_block_fails_before_serialization (test_aigx_export.AigxExportTests.test_object_block_fails_before_serialization) ... ok\ntest_object_title_fails_before_serialization (test_aigx_export.AigxExportTests.test_object_title_fails_before_serialization) ... ok\ntest_valid_document_serializes_cleanly (test_aigx_export.AigxExportTests.test_valid_document_serializes_cleanly) ... ok\ntest_xml_escaping_works (test_aigx_export.AigxExportTests.test_xml_escaping_works) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.058s\n\nOK"
+    },
+    "rust_check": {
+      "exit_code": 0,
+      "command": "cargo check --manifest-path crates/aigx/Cargo.toml --locked"
+    },
+    "rust_build": {
+      "exit_code": 0,
+      "command": "cargo build --manifest-path crates/aigx/Cargo.toml --locked",
+      "environment_note": "Initial build failed with LNK1104 msvcrt.lib. Build passed after prepending the installed MSVC 14.50.35717 lib/onecore/x64 directory to LIB for that command process only. No persistent environment change."
+    }
+  }
+}

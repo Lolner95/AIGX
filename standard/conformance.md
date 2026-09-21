@@ -51,14 +51,15 @@ Two informative levels help authors describe maturity. They are not gates.
 
 ## 4. The reference validators
 
-Two zero-dependency reference validators ship in the repository and implement V1–V7:
+Three zero-dependency reference CLI validators ship in the repository and implement V1–V7:
 
 | Tool | Language | Invocation |
 |---|---|---|
 | `aigx-lint` | Python 3.8+ | `python tools/aigx-lint/aigx_lint.py --root .` |
 | `aigx` CLI | Node 18+ | `aigx lint` |
+| Rust `aigx` | Rust stdlib | `cargo run --manifest-path crates/aigx/Cargo.toml -- lint` |
 
-Both check, and fail CI on, the validator errors below.
+All check, and fail CI on, the validator errors below.
 
 ### 4.1 What a conforming validator checks
 
@@ -75,7 +76,7 @@ Both check, and fail CI on, the validator errors below.
 
 ### 4.2 Resolution mode
 
-A conforming validator SHOULD provide constant-cost per-file resolution:
+A conforming validator SHOULD provide bounded-output per-file resolution. This describes returned context, not constant runtime; current legacy resolvers scan indexes:
 
 ```bash
 aigx resolve src/features/meetings/bookMeeting.ts
@@ -123,3 +124,5 @@ A tool MAY state "AIGX 1.1 conforming reader/writer/validator" if it meets the c
 A genome MAY state "AIGX 1.1 conforming genome" if it meets G1–G4. Conformance claims SHOULD name the
 version (`1.1`) and the target. There is no certification authority; conformance is self-asserted and
 checkable with the reference validators against the fixtures above.
+
+Scope regression fixtures: `valid/root-inheritance` must pass; `invalid/sibling-rule` must fail V2. Runtime tests also check nearest-boundary selection, physical path containment, and preservation of root constraints in experimental packets.

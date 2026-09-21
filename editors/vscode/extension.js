@@ -44,8 +44,19 @@ function genomeDirOf(doc) {
   return path.basename(dir) === '.aigx' ? dir : G.genomeDirFor(doc.fileName, repoRootFor(doc.uri))
 }
 
-function ruleBody(genomeDir, id) {
-  const def = G.findRuleDefinition(genomeDir, id)
+function rulesForDoc(doc, pos) {
+  const root = repoRootFor(doc.uri)
+  let target = G.toPosix(path.relative(root,doc.fileName))
+  if (pos && path.basename(doc.fileName) === 'files.aigx') {
+    const offset = doc.offsetAt(pos)
+    const entries = G.parseFileEntries(doc.getText()).filter(e=>e.blockStart <= offset)
+    if (entries.length) target = entries[entries.length-1].path
+  }
+  return G.scopedRules(root,target)
+}
+
+function ruleBody(genomeDir, id, rules) {
+  const def = rules ? rules.defs.get(id) : G.findRuleDefinition(genomeDir, id)
   if (!def) return null
   try {
     const text = G.blankComments(fs.readFileSync(def.file, 'utf8'))
@@ -156,7 +167,7 @@ function activate(context) {
       const id = doc.getText(range)
       const genomeDir = genomeDirOf(doc)
       if (!genomeDir) return
-      const info = ruleBody(genomeDir, id)
+      const info = ruleBody(genomeDir, id, rulesForDoc(doc, pos))
       if (!info) return
       const md = new vscode.MarkdownString()
       md.appendMarkdown(`**\`${id}\`** — _${path.basename(info.file)}_\n\n${info.text}`)
@@ -171,7 +182,7 @@ function activate(context) {
       if (!range) return
       const genomeDir = genomeDirOf(doc)
       if (!genomeDir) return
-      const def = G.findRuleDefinition(genomeDir, doc.getText(range))
+      const def = rulesForDoc(doc, pos).defs.get(doc.getText(range))
       if (!def) return
       const tdoc = await vscode.workspace.openTextDocument(vscode.Uri.file(def.file))
       return new vscode.Location(tdoc.uri, new vscode.Range(tdoc.positionAt(def.start), tdoc.positionAt(def.end)))
@@ -188,11 +199,11 @@ function activate(context) {
       if (inCheck) {
         const genomeDir = genomeDirOf(doc)
         if (genomeDir) {
-          const { defs } = G.collectRules(genomeDir)
+          const { defs } = rulesForDoc(doc, pos)
           for (const [id, def] of defs) {
             const it = new vscode.CompletionItem(id, vscode.CompletionItemKind.Reference)
             it.detail = path.basename(def.file)
-            const info = ruleBody(genomeDir, id)
+            const info = ruleBody(genomeDir, id, rulesForDoc(doc, pos))
             if (info) it.documentation = new vscode.MarkdownString(info.text)
             items.push(it)
           }

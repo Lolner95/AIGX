@@ -127,6 +127,12 @@ to bound context cost on large repositories and monorepos. The following rules a
 - A consumer editing within one package SHOULD load only that package's genome plus the root genome, and
   SHOULD NOT load sibling packages' genomes.
 
+Clarification: a sibling-only or intermediate-package rule cannot resolve a check for the target file.
+Legacy single-entry resolution selects the nearest indexed boundary, falling back to root; task
+context may return both so root constraints remain visible. These are scope semantics, not changes
+to surface syntax. Experimental JSON context/evidence records are described separately in
+[context 0.1](../docs/context-v0.md).
+
 ---
 
 ## 6. Required files

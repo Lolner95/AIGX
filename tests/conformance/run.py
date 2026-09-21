@@ -63,6 +63,8 @@ def make_validators():
 
 # (fixture dir, expected_ok, required error substring | None)
 CASES = [
+    ("tests/conformance/valid/root-inheritance", True, None),
+    ("tests/conformance/invalid/sibling-rule", False, "does not resolve"),
     ("tests/conformance/valid/clean",            True,  None),
     ("examples/minimal",                         True,  None),
     ("examples/sourcing-app",                    True,  None),

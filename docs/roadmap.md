@@ -34,7 +34,7 @@ check ids - without leaving the editor.
 - Shows boundary in a hover card or status-bar tooltip.
 - Highlights files with a `<forbid>` in the explorer tree.
 
-**Status:** not started. Contribution welcome.
+**Status:** language support shipped in `editors/vscode` (diagnostics, rule hover, definitions, completion, formatting and boundary resolution). Explorer badges remain planned.
 
 ---
 
@@ -65,9 +65,9 @@ numbers whether you confirm or challenge the result.
 ## MCP integration
 
 **Goal:** expose `aigx-lint --resolve <path>` as an MCP tool so AI agents using the Model Context
-Protocol can call it directly for O(1) per-file resolution without loading a whole index.
+Protocol can call it directly for bounded per-file output without loading a whole index.
 
-**Status:** minimal stdio bridge shipped in [`tools/aigx-mcp`](../tools/aigx-mcp/). Future work: package
+**Status:** newline JSON-RPC bridge and experimental context/evidence tool shipped in [`tools/aigx-mcp`](../tools/aigx-mcp/). Future work: package
 installer snippets for specific MCP clients and optional pre-tool hooks that call `aigx_resolve`
 automatically when an edit target is known.
 
@@ -79,3 +79,7 @@ automatically when an edit target is known.
 - Autofix suggestions for common errors (moved-file rename, dangling check id)
 
 **Status:** JSON output shipped; watch mode and autofix suggestions remain planned.
+
+## Context and evidence
+
+Experimental 0.1 ships scoped context packets, freshness, immutable decisions and contribution records, verification receipts, Agent Trace import, and an optional Codex patch observer. See [usage and limits](context-v0.md). Compiler-backed symbols, persistent indexes, merge-aware range attribution, and evidence-based routing remain planned.

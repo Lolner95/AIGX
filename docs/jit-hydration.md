@@ -20,7 +20,7 @@ sequential tool calls.
 ## The core primitive: `aigx-lint --resolve`
 
 `aigx-lint --resolve <path>` returns exactly one `<file>` entry — role, forbid, gotcha, and check ids —
-in O(1), regardless of how large the index is. This is the lookup primitive that JIT hydration builds on.
+as bounded output after scanning the indexes. This is the lookup primitive that JIT hydration builds on.
 
 ```bash
 python tools/aigx-lint/aigx_lint.py --resolve src/features/meetings/bookMeeting.ts --root .

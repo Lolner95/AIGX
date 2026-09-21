@@ -6,7 +6,7 @@
 //!
 //! Commands:
 //!   aigx lint [--root DIR] [--exclude DIR] [--json]   validate genome(s); non-zero exit on errors
-//!   aigx resolve <path> [--root DIR]                  print one file's boundary (O(1) lookup)
+//!   aigx resolve <path> [--root DIR]                  print one file's boundary (bounded output; scans indexes)
 //!   aigx init [--force]                               scaffold a minimal .aigx/ genome
 //!   aigx --version | --help
 //!
@@ -21,7 +21,7 @@ use std::process::exit;
 
 const VERSION: &str = "1.2.0";
 const SPEC_VERSION: &str = "1.1";
-const SKIP: &[&str] = &[".git", "node_modules", "dist", "build", "__pycache__", ".venv", "venv"];
+const SKIP: &[&str] = &[".git", "node_modules", "dist", "build", "__pycache__", ".venv", "venv", "target"];
 const NON_CONCERN: &[&str] = &["files.aigx", "protocol.aigx", "product.aigx"];
 
 // ── text helpers ────────────────────────────────────────────────────────────
@@ -176,9 +176,37 @@ fn parse_entries(text: &str) -> Vec<Entry> {
 // ── discovery ───────────────────────────────────────────────────────────────
 fn escapes_root(p: &str) -> bool {
     let q = posix(p);
-    q == ".." || q.starts_with("../") || q.contains("/../") || q.ends_with("/..")
+    q.is_empty() || q.chars().any(|c| c.is_control() || c == ':') || q == ".." || q.starts_with("../") || q.contains("/../") || q.ends_with("/..")
         || q.starts_with('/')
         || (q.len() >= 2 && q.as_bytes()[1] == b':' && (q.as_bytes()[0] as char).is_ascii_alphabetic())
+}
+
+fn safe_path(root: &Path, value: &str) -> Option<String> {
+    if escapes_root(value) { return None; }
+    let q = posix(value);
+    let normalized = q.split('/').filter(|s| !s.is_empty() && *s != ".").collect::<Vec<_>>().join("/");
+    if normalized.is_empty() { return None; }
+    let base = fs::canonicalize(root).ok()?;
+    let mut candidate = root.join(&normalized);
+    while !candidate.exists() {
+        if fs::symlink_metadata(&candidate).is_ok() { return None; }
+        candidate = candidate.parent()?.to_path_buf();
+    }
+    if !fs::canonicalize(candidate).ok()?.starts_with(base) { return None; }
+    Some(normalized)
+}
+
+fn applicable<'a>(genomes: &'a [Genome], target: &str) -> Vec<&'a Genome> {
+    let mut candidates: Vec<&Genome> = genomes.iter().filter(|g| {
+        let scope = g.rel.strip_suffix("/.aigx").unwrap_or("");
+        g.rel == ".aigx" || (!scope.is_empty() && target.starts_with(&format!("{}/", scope)))
+    }).collect();
+    candidates.sort_by_key(|g| std::cmp::Reverse(g.rel.len()));
+    let mut selected: Vec<&Genome> = candidates.iter().take(1).copied().collect();
+    if let Some(root) = candidates.iter().find(|g| g.rel == ".aigx") {
+        if selected.first().map(|g| g.rel.as_str()) != Some(".aigx") { selected.push(root); }
+    }
+    selected
 }
 
 fn relpath(dir: &Path, root: &Path) -> String {
@@ -217,7 +245,7 @@ fn walk(root: &Path, dir: &Path, ig: &[String], out: &mut Vec<PathBuf>) {
     let rd = match fs::read_dir(dir) { Ok(r) => r, Err(_) => return };
     for e in rd.flatten() {
         let p = e.path();
-        if !p.is_dir() { continue; }
+        if !e.file_type().map(|t| t.is_dir()).unwrap_or(false) { continue; }
         let name = e.file_name().to_string_lossy().into_owned();
         if SKIP.contains(&name.as_str()) { continue; }
         if ignored(&relpath(&p, root), ig) { continue; }
@@ -238,6 +266,14 @@ fn gather(root: &Path, ig: &[String]) -> (Vec<Genome>, HashSet<String>) {
     let mut genomes = vec![];
     let mut all = HashSet::new();
     for dir in find_genome_dirs(root, ig) {
+        if let Ok(entries) = fs::read_dir(&dir) {
+            for entry in entries.flatten() {
+                if entry.file_name().to_string_lossy().ends_with(".aigx") && safe_path(root, &relpath(&entry.path(), root)).is_none() {
+                    eprintln!("metadata path escapes the repository root");
+                    std::process::exit(1);
+                }
+            }
+        }
         let mut names: Vec<String> = fs::read_dir(&dir)
             .map(|rd| rd.flatten()
                 .filter_map(|e| {
@@ -298,7 +334,7 @@ fn cmd_lint(root: &Path, json: bool, ig: &[String]) -> i32 {
         for e in &g.entries {
             n_entries += 1;
             if e.has_forbid { n_forbid += 1; }
-            if escapes_root(&e.path) {
+            if safe_path(root, &e.path).is_none() {
                 errors.push(format!("[{}] <file path=\"{}\"> escapes the repository root", rel, e.path));
                 continue;
             }
@@ -306,7 +342,7 @@ fn cmd_lint(root: &Path, json: bool, ig: &[String]) -> i32 {
                 errors.push(format!("[{}] file entry path does not exist: {}", rel, e.path));
             }
             for c in &e.checks {
-                if !all.contains(c) {
+                if !applicable(&genomes, &safe_path(root, &e.path).unwrap()).iter().any(|g| g.rules.contains(c)) {
                     errors.push(format!("[{}] <check> id '{}' (in {}) does not resolve", rel, c, e.path));
                 }
             }
@@ -340,12 +376,14 @@ fn cmd_lint(root: &Path, json: bool, ig: &[String]) -> i32 {
 }
 
 fn cmd_resolve(root: &Path, target: &str, ig: &[String]) -> i32 {
-    let t = posix(target);
-    let t = t.trim_start_matches("./");
+    let t = match safe_path(root, target) {
+        Some(t) => t,
+        None => { eprintln!("path escapes the repository root or is invalid"); return 2; }
+    };
     let (genomes, _) = gather(root, ig);
-    for g in &genomes {
+    for g in applicable(&genomes, &t) {
         for e in &g.entries {
-            if posix(&e.path) == t {
+            if safe_path(root, &e.path).as_deref() == Some(t.as_str()) {
                 println!("Applicable genome: {}", g.rel);
                 if let Some(r) = &e.role { println!("Role:   {}", r); }
                 if let Some(f) = &e.forbid {
@@ -358,7 +396,7 @@ fn cmd_resolve(root: &Path, target: &str, ig: &[String]) -> i32 {
             }
         }
     }
-    let exists = root.join(t).exists();
+    let exists = root.join(&t).exists();
     println!("aigx resolve: no <file> entry for '{}'{}", t,
              if exists { "" } else { " (and the file does not exist)" });
     if exists { 0 } else { 2 }
@@ -390,7 +428,7 @@ fn help() {
          Usage: aigx <command> [options]\n\n\
          Commands:\n\
          \x20 lint [--root DIR] [--exclude DIR] [--json]   validate genome(s); non-zero exit on errors\n\
-         \x20 resolve <path> [--root DIR]                  print one file's boundary (O(1) lookup)\n\
+         \x20 resolve <path> [--root DIR]                  print one file's boundary (bounded output; scans indexes)\n\
          \x20 init [--force]                               scaffold a minimal .aigx/ genome\n\n\
          Global: --root DIR, --exclude DIR (also reads .aigxignore), --version, --help\n\n\
          Spec: https://github.com/Lolner95/AIGX/blob/main/standard/AIGX-1.1.md",

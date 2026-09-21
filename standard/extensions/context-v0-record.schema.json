@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Lolner95/AIGX/standard/extensions/context-v0-record.schema.json",
+  "title": "Experimental AIGX context record 0.1",
+  "$comment": "Runtime also enforces a serialized 64 KiB limit, canonical paths, nonblank summaries and physical containment. Evidence labels are claims, not signatures.",
+  "type": "object",
+  "required": ["schema", "id", "kind", "summary", "paths", "status", "anchors", "links"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {"const": "aigx.record/0.1"},
+    "id": {"$ref": "#/$defs/id"},
+    "kind": {"enum": ["decision", "contribution", "verification"]},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 10000},
+    "paths": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"$ref": "#/$defs/path"}},
+    "status": {"enum": ["proposed", "accepted", "superseded"]},
+    "anchors": {"type": "object", "propertyNames": {"$ref": "#/$defs/path"}, "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}},
+    "links": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "outcome": {"enum": ["passed", "failed", "not_run", "inconclusive"]},
+    "operation": {"enum": ["generated", "modified", "reviewed", "verified"]},
+    "actor": {
+      "type": "object",
+      "required": ["type", "model", "reasoning_effort", "harness", "session", "turn", "source"],
+      "properties": {
+        "type": {"enum": ["ai", "human", "mixed", "unknown"]},
+        "model": {"type": ["string", "null"]},
+        "reasoning_effort": {"type": ["string", "null"]},
+        "harness": {"type": ["string", "null"]},
+        "session": {"type": ["string", "null"]},
+        "turn": {"type": ["string", "null"]},
+        "source": {"enum": ["declared", "runtime_observed", "imported_declared", "unknown"]}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"kind": {"const": "contribution"}}}, "then": {"required": ["operation", "actor"]}},
+    {"if": {"properties": {"kind": {"const": "verification"}}}, "then": {"required": ["outcome"]}}
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"},
+    "path": {"type": "string", "minLength": 1, "description": "Canonical repository-relative path; containment requires runtime validation."}
+  }
+}

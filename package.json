@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "release:check": "node scripts/release.mjs check",
-    "release:dry-run": "node scripts/release.mjs dry-run"
+    "release:dry-run": "node scripts/release.mjs dry-run",
+    "core:sync": "node scripts/sync-core.mjs",
+    "test": "node scripts/sync-core.mjs --check && node --test tests/core.test.mjs && python tests/conformance/run.py && python -m unittest discover -s tests -p test_*.py"
   },
   "bin": {
     "create-aigx": "./bin/create-aigx.mjs"
